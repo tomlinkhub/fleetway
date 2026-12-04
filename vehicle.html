@@ -184,7 +184,7 @@ fetch('inventory.json').then(r => r.json()).then(all => {
     const m = document.getElementById('more'); m.innerHTML = '<h2>More ' + tc(v.type) + 's on the lot</h2><div class="grid" id="mg"></div>';
     others.forEach(o => { const a = document.createElement('a'); a.href = 'vehicle.html?stock=' + o.stock; a.className = 'card'; a.style.textDecoration = 'none';
       const p = pics(o)[0]; a.innerHTML = '<div class="ph">Photo coming soon</div><div class="b"><h3></h3><div class="price"></div></div>';
-      if(p){ const im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.src = ph(o, 0); im.onload = () => { a.querySelector('.ph').textContent = ''; a.querySelector('.ph').appendChild(im); }; }
+      if(p){ const im = document.createElement('img'); im.alt = ''; im.src = ph(o, 0); im.onload = () => { a.querySelector('.ph').textContent = ''; a.querySelector('.ph').appendChild(im); }; }
       a.querySelector('h3').textContent = o.year + ' ' + tc(o.make) + ' ' + tc(o.model); a.querySelector('.price').textContent = money(o.price); document.getElementById('mg').appendChild(a); });
   }
 }).catch(() => { root.innerHTML = '<div class="empty" style="margin:30px 0"><strong>Loading slow</strong>Call or text ' + PHONE + ' and we will help you out.</div>'; });
