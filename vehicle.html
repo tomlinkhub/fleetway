@@ -148,10 +148,14 @@ fetch('inventory.json').then(r => r.json()).then(all => {
   ].filter(s => s[1]);
   root.innerHTML = '<div class="vwrap"><div class="gal"><div class="main" id="main"></div><div class="thumbs" id="th"></div></div>' +
     '<div class="vh"><h1></h1><div class="sub"></div><div class="price"></div><div class="miles"></div><div class="badges" id="bd"></div>' +
-    '<div class="cta"><a class="btn" id="call">Call ' + PHONE + '</a><a class="btn alt" id="txt">Text us about this one</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=9470+Ulmerton+Rd+Largo+FL">Get directions</a><button class="btn alt" id="share" type="button">Copy link to share</button></div>' +
-    '<p class="note">Call ahead so we have it pulled up and ready for you. Fleet Way, 9470 Ulmerton Rd, Largo.</p></div></div>' +
+    '<div class="cta"><a class="btn" id="call">Call ' + PHONE + '</a><a class="btn alt" id="txt">Text us about this one</a><a class="btn alt" target="_blank" rel="noopener" id="dir">Get directions</a><button class="btn alt" id="share" type="button">Copy link to share</button></div>' +
+    '<p class="note" id="where"></p></div></div>' +
     '<div class="specs"><h2>Specs</h2><dl id="sp"></dl></div>' +
     '<p class="fine">Price and availability subject to change. Tax, tag, title and dealer fees are extra. Come see it and drive it before you decide.</p>';
+  const sem = String(v.loc || '').toLowerCase().indexOf('ulmerton') < 0 && v.loc;
+  const addr = sem ? '10998 Seminole Blvd, Largo, FL' : '9470 Ulmerton Rd, Largo, FL';
+  document.getElementById('where').textContent = 'Call ahead so we have it pulled up and ready for you. This one is at ' + (sem ? 'our sister lot, Autos By Tom' : 'Fleet Way') + ', ' + addr + '.';
+  document.getElementById('dir').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
   root.querySelector('h1').textContent = name;
   root.querySelector('.sub').textContent = [tc(v.config), v.color ? tc(v.color) : ''].filter(Boolean).join(' | ') + (v.config || v.color ? ' | ' : '') + 'Stock #' + v.stock;
   root.querySelector('.price').textContent = v.price ? money(v.price) : 'Call for price';

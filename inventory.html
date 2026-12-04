@@ -110,7 +110,7 @@ function card(v){
   c.innerHTML = '<a class="ph" href="' + href + '">Photo coming soon</a><div class="b"><h3><a href="' + href + '" style="text-decoration:none"></a></h3><div class="meta"></div><div class="price"></div><a class="btn" href="' + href + '">View details</a></div>';
   if(pid){ const im = document.createElement('img'); im.alt = ''; im.src = 'images/' + v.stock + '-' + pid + '.jpg'; im.onload = () => { const p = c.querySelector('.ph'); p.textContent = ''; p.appendChild(im); }; }
   c.querySelector('h3 a').textContent = v.year + ' ' + tc(v.make) + ' ' + tc(v.model);
-  c.querySelector('.meta').textContent = (v.miles ? v.miles.toLocaleString('en-US') + ' miles' : '') + (v.config ? ' | ' + tc(v.config) : '') + ' | Stock #' + v.stock;
+  c.querySelector('.meta').textContent = (v.miles ? v.miles.toLocaleString('en-US') + ' miles' : '') + (v.config ? ' | ' + tc(v.config) : '') + ' | Stock #' + v.stock + (v.loc && String(v.loc).toLowerCase().indexOf('ulmerton') < 0 ? ' | At Autos By Tom' : '');
   c.querySelector('.price').textContent = v.price ? money(v.price) : 'Call for price';
   return c;
 }
