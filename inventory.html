@@ -17,6 +17,23 @@ a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+section.pad{padding:68px 0}
+.sec-h{font-size:clamp(34px,5vw,52px);font-weight:800;margin-bottom:8px}
+.sec-sub{color:var(--muted);margin:0 0 30px;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{display:flex;text-decoration:none;aspect-ratio:4/3;background:#2b323d;display:flex;align-items:center;justify-content:center;color:#8d96a4;font-family:'Barlow Condensed',sans-serif;font-size:22px;text-transform:uppercase;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .b{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:25px;font-weight:700}
+.card .meta{color:var(--muted);font-size:15px}
+.card .price{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:700;color:var(--accent-d)}
+.card .btn{margin-top:auto;text-align:center;font-size:17px;padding:10px}
+.empty{border:2px dashed var(--line);border-radius:6px;padding:34px 24px;text-align:center;color:var(--muted)}
+input,select,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);width:100%}
+.note{font-size:14px;color:var(--muted)}
+</style>
 </head>
 <body>
 
@@ -83,14 +100,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 
 <script>
 const inv = document.getElementById('inv');
-function tc(s){return String(s||'').split(' ').map(function(w){if(/\d/.test(w)||['NV','RAM','GMC','PTO'].indexOf(w)>-1||/^\d+FT$/.test(w))return w;return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()}).join(' ')}
+function tc(s){return String(s||'').split(' ').map(function(w){if(/[0-9]/.test(w)||['NV','RAM','GMC','PTO'].indexOf(w)>-1||/^[0-9]+FT$/.test(w))return w;return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()}).join(' ')}
 function money(n){return '$' + Number(n).toLocaleString('en-US')}
 let all = [];
 function card(v){
   const c = document.createElement('div'); c.className = 'card';
-  const ph = v.photo ? '<img loading="lazy" alt="" src="' + v.photo + '">' : 'Photo coming soon';
-  c.innerHTML = '<div class="ph">' + ph + '</div><div class="b"><h3></h3><div class="meta"></div><div class="price"></div><a class="btn" href="tel:+17275195955">Call 727-519-5955</a></div>';
-  c.querySelector('h3').textContent = v.year + ' ' + tc(v.make) + ' ' + tc(v.model);
+  const pid = v.photos ? v.photos.split(',')[0] : '';
+  const href = 'vehicle.html?stock=' + v.stock;
+  c.innerHTML = '<a class="ph" href="' + href + '">Photo coming soon</a><div class="b"><h3><a href="' + href + '" style="text-decoration:none"></a></h3><div class="meta"></div><div class="price"></div><a class="btn" href="' + href + '">View details</a></div>';
+  if(pid){ const im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.src = 'images/' + v.stock + '-' + pid + '.jpg'; im.onload = () => { const p = c.querySelector('.ph'); p.textContent = ''; p.appendChild(im); }; }
+  c.querySelector('h3 a').textContent = v.year + ' ' + tc(v.make) + ' ' + tc(v.model);
   c.querySelector('.meta').textContent = (v.miles ? v.miles.toLocaleString('en-US') + ' miles' : '') + (v.config ? ' | ' + tc(v.config) : '') + ' | Stock #' + v.stock;
   c.querySelector('.price').textContent = v.price ? money(v.price) : 'Call for price';
   return c;
