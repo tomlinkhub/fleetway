@@ -86,7 +86,7 @@ nav a:hover{color:var(--accent)}
   <div class="tools">
    <input id="q" type="search" placeholder="Search make, model, bucket truck...">
    <select id="ty"><option value="">All types</option></select>
-   <select id="so"><option value="p-">Price: high to low</option><option value="p">Price: low to high</option><option value="m">Mileage: lowest</option><option value="y">Year: newest</option></select>
+   <select id="so"><option value="s-">Newest first</option><option value="p-">Price: high to low</option><option value="p">Price: low to high</option><option value="m">Mileage: lowest</option><option value="y">Year: newest</option></select>
   </div>
   <p class="count" id="ct"></p>
   <div class="grid" id="inv"></div>
@@ -117,7 +117,7 @@ function card(v){
 function draw(){
   const q = document.getElementById('q').value.toLowerCase(), ty = document.getElementById('ty').value, so = document.getElementById('so').value;
   let l = all.filter(v => (!ty || v.type === ty) && (!q || (v.year + ' ' + tc(v.make) + ' ' + tc(v.model) + ' ' + v.config + ' ' + v.stock).toLowerCase().includes(q)));
-  const k = {'p-':(a,b)=>b.price-a.price,'p':(a,b)=>a.price-b.price,'m':(a,b)=>a.miles-b.miles,'y':(a,b)=>b.year-a.year}[so];
+  const k = {'s-':(a,b)=>b.stock-a.stock,'p-':(a,b)=>b.price-a.price,'p':(a,b)=>a.price-b.price,'m':(a,b)=>a.miles-b.miles,'y':(a,b)=>b.year-a.year}[so];
   l.sort(k); inv.innerHTML = '';
   document.getElementById('ct').textContent = l.length + ' of ' + all.length + ' units';
   if(!l.length){inv.innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>Nothing matches</strong>Call 727-519-5955 and tell us what you need.</div>'; return}

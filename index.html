@@ -198,7 +198,7 @@ function card(v){
 }
 fetch('inventory.json').then(r => r.json()).then(d => { if(Array.isArray(d)) d = {vehicles: d};
   inv.innerHTML = '';
-  d.vehicles.slice(0, 6).forEach(v => inv.appendChild(card(v)));
+  d.vehicles.slice().sort((a,b)=>b.stock-a.stock).slice(0, 6).forEach(v => inv.appendChild(card(v)));
   const a = document.createElement('a'); a.className = 'btn'; a.href = 'inventory.html'; a.textContent = 'See all ' + d.vehicles.length + ' units';
   a.style.cssText = 'grid-column:1/-1;justify-self:start'; inv.appendChild(a);
 }).catch(() => {
