@@ -54,6 +54,27 @@ nav a:hover{color:var(--accent)}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap}
 .strip{background:var(--accent);color:#14181f;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:20px}
 .strip .wrap{display:flex;gap:10px 34px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;justify-content:space-between}
+.hstat{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline;margin-top:22px;font-size:15px;color:#b9bdc6}
+.hstat b{color:var(--accent);font-family:'Barlow Condensed',sans-serif;font-size:22px;letter-spacing:.02em}
+.hstat a{color:#b9bdc6}
+@media (max-width:680px){
+ .hero{padding:34px 0 30px}
+ .hero h1{font-size:46px;max-width:none;line-height:1}
+ .hero p{font-size:17px;margin:14px 0 20px}
+ .hero .row{flex-direction:column;gap:10px}
+ .hero .row .btn{text-align:center;padding:15px 18px;font-size:22px}
+ .hstat{margin-top:18px;font-size:14px;align-items:baseline}
+ header .btn{white-space:nowrap;padding:8px 12px!important;font-size:16px!important}
+ .logo{font-size:26px}
+ .hero .row .btn{font-size:20px}
+ .strip{font-size:17px}
+ .strip .wrap{flex-wrap:nowrap;overflow-x:auto;gap:22px;justify-content:flex-start;white-space:nowrap;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+ .strip .wrap::-webkit-scrollbar{display:none}
+ section.pad{padding:40px 0}
+ .sec-h{font-size:36px}
+ .sec-sub{margin-bottom:20px}
+ .grid{grid-template-columns:1fr}
+}
 </style>
 <section class="hero" id="top">
   <div class="wrap">
@@ -63,6 +84,7 @@ nav a:hover{color:var(--accent)}
       <a class="btn" href="#inventory">See what's on the lot</a>
       <a class="btn ghost" href="#want">Tell us what you need</a>
     </div>
+    <div class="hstat"><span><b id="hc">&nbsp;</b> units in stock</span><span>Largo, FL</span><a href="https://www.google.com/maps/search/?api=1&query=9470+Ulmerton+Rd+Largo+FL" target="_blank" rel="noopener">9470 Ulmerton Rd</a></div>
   </div>
 </section>
 <div class="strip"><div class="wrap"><span>Cargo vans</span><span>Pickups</span><span>Box trucks</span><span>Utility and service</span><span>Fleet lots</span></div></div>
@@ -183,7 +205,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 <script>
 const PHONE_TEXT = "727-519-5955";
 const inv = document.getElementById('inv'), chips = document.getElementById('chips');
-function tc(s){return String(s||'').split(' ').map(function(w){if(/[0-9]/.test(w)||['NV','RAM','GMC','PTO'].indexOf(w)>-1||/^[0-9]+FT$/.test(w))return w;return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()}).join(' ')}
+function tc(s){return String(s||'').split(' ').map(function(w){if(/[0-9]/.test(w)||['SUV','NV','RAM','GMC','PTO'].indexOf(w)>-1||/^[0-9]+FT$/.test(w))return w;return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()}).join(' ')}
 function money(n){return '$' + Number(n).toLocaleString('en-US')}
 function card(v){
   const c = document.createElement('div'); c.className = 'card';
@@ -196,7 +218,7 @@ function card(v){
   c.querySelector('.price').textContent = v.price ? money(v.price) : 'Call for price';
   return c;
 }
-fetch('inventory.json').then(r => r.json()).then(d => { if(Array.isArray(d)) d = {vehicles: d};
+fetch('inventory.json').then(r => r.json()).then(d => { if(Array.isArray(d)) d = {vehicles: d}; document.getElementById('hc').textContent = d.vehicles.length;
   inv.innerHTML = '';
   d.vehicles.slice().sort((a,b)=>b.stock-a.stock).slice(0, 6).forEach(v => inv.appendChild(card(v)));
   const a = document.createElement('a'); a.className = 'btn'; a.href = 'inventory.html'; a.textContent = 'See all ' + d.vehicles.length + ' units';

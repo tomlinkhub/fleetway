@@ -34,6 +34,7 @@ section.pad{padding:68px 0}
 input,select,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);width:100%}
 .note{font-size:14px;color:var(--muted)}
 </style>
+<style>@media (max-width:680px){header .btn{white-space:nowrap;padding:8px 12px!important;font-size:16px!important}.logo{font-size:26px}}</style>
 </head>
 <body>
 
@@ -100,7 +101,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 
 <script>
 const inv = document.getElementById('inv');
-function tc(s){return String(s||'').split(' ').map(function(w){if(/[0-9]/.test(w)||['NV','RAM','GMC','PTO'].indexOf(w)>-1||/^[0-9]+FT$/.test(w))return w;return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()}).join(' ')}
+function tc(s){return String(s||'').split(' ').map(function(w){if(/[0-9]/.test(w)||['SUV','NV','RAM','GMC','PTO'].indexOf(w)>-1||/^[0-9]+FT$/.test(w))return w;return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()}).join(' ')}
 function money(n){return '$' + Number(n).toLocaleString('en-US')}
 let all = [];
 function card(v){
