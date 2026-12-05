@@ -35,6 +35,49 @@ input,select,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line
 .note{font-size:14px;color:var(--muted)}
 </style>
 <style>@media (max-width:680px){header .btn{white-space:nowrap;padding:8px 12px!important;font-size:16px!important}.logo{font-size:26px}}</style>
+<style id="fw-extra">
+.wrap{max-width:1180px}
+header>.wrap{height:64px}
+.mnav{display:none}
+@media (max-width:680px){
+ .mnav{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;padding:0 20px 10px;scrollbar-width:none;background:var(--steel)}
+ .mnav::-webkit-scrollbar{display:none}
+ .mnav a{color:#f1efe9;text-decoration:none;font-weight:600;font-size:15px;opacity:.9}
+}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+form{display:grid;gap:12px}
+label{font-weight:600;font-size:15px;display:grid;gap:4px}
+textarea{min-height:90px;resize:vertical}
+.out{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;font-size:15px;white-space:pre-wrap;display:none}
+.out .btn{font-size:16px;padding:8px 14px;margin-top:10px}
+.facts{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:8px}
+.facts li{padding-left:22px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;background:var(--accent)}
+.page-h{background:var(--steel);color:#f1efe9;padding:44px 0 36px}
+.page-h h1{font-size:clamp(40px,7vw,68px);font-weight:800}
+.page-h p{margin:8px 0 0;color:#c9ccd2;max-width:600px}
+.lots{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.lots{grid-template-columns:1fr}}
+.lot{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:6px;padding:20px}
+.lot h3{font-size:32px}
+.lot .addr{font-size:20px;margin:8px 0 14px}
+.lot .row{display:flex;gap:10px;flex-wrap:wrap}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.box h3{font-size:26px;margin-bottom:6px}
+.box p{margin:0}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:10px 0 0;color:var(--muted)}
+footer{background:#0e1115;color:#9aa3b0;font-size:14px;padding:34px 0 26px}
+footer .wrap.fgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;line-height:1.6}
+footer b{color:#f1efe9}
+footer a{color:#c9ccd2}
+.flinks{display:grid;gap:4px;align-content:start}
+footer .wrap.fine{display:block;margin-top:22px;padding-top:16px;border-top:1px solid #232a35;font-size:13px;display:block}
+@media (max-width:680px){footer .wrap.fgrid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -57,11 +100,13 @@ nav a:hover{color:var(--accent)}
     <a class="logo" href="index.html">Fleet<span>Way</span></a>
     <nav>
       <a class="hide" href="inventory.html">Inventory</a>
-      <a class="hide" href="index.html#how">How it works</a>
-      <a class="hide" href="index.html#visit">Visit</a>
+      <a class="hide" href="financing.html">Financing</a>
+      <a class="hide" href="sell.html">Sell Your Truck</a>
+      <a class="hide" href="contact.html">Contact</a>
       <a class="btn" style="padding:8px 14px;font-size:17px" href="tel:+17275195955">Call 727-519-5955</a>
     </nav>
   </div>
+  <div class="mnav"><a href="inventory.html">Inventory</a><a href="financing.html">Financing</a><a href="sell.html">Sell Your Truck</a><a href="contact.html">Contact</a></div>
 </header>
 
 <style>
@@ -144,7 +189,14 @@ html,body{overflow-x:hidden}
 footer{background:#0e1115;color:#9aa3b0;padding:28px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
 </style>
-<footer><div class="wrap"><span>&copy; <span id="yr"></span> Fleet Way. 9470 Ulmerton Rd, Largo, FL. 727-519-5955</span><span>Prices and availability subject to change. Tax, tag, title and dealer fees are extra.</span></div></footer>
+<footer>
+  <div class="wrap fgrid">
+    <div><b>Fleet Way</b><br>9470 Ulmerton Rd<br>Largo, FL<br><a href="tel:+17275195955">727-519-5955</a></div>
+    <div><b>Sister lot: Autos By Tom</b><br>10998 Seminole Blvd<br>Largo, FL 33778<br><a href="tel:+17275195955">727-519-5955</a></div>
+    <div class="flinks"><a href="inventory.html">Inventory</a><a href="financing.html">Financing</a><a href="sell.html">Sell Your Truck</a><a href="contact.html">Contact and directions</a></div>
+  </div>
+  <div class="wrap fine">&copy; <span id="yr"></span> Fleet Way. Prices and availability subject to change. Tax, tag, title and dealer fees are extra.</div>
+</footer>
 
 <script>
 const PHONE = "727-519-5955", SMS = "+17275195955";
