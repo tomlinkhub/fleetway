@@ -201,8 +201,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 </style>
 <footer>
   <div class="wrap fgrid">
-    <div><b>Fleet Way</b><br>9470 Ulmerton Rd<br>Largo, FL<br><a href="tel:+17275195955">727-519-5955</a></div>
-    <div><b>Sister lot: Autos By Tom</b><br>10998 Seminole Blvd<br>Largo, FL 33778<br><a href="tel:+17275195955">727-519-5955</a></div>
+    <div><b>Visit us by appointment</b><br>Autos By Tom<br>10998 Seminole Blvd<br>Largo, FL 33778<br><a href="tel:+17275195955">727-519-5955</a></div>
+    <div><b>Fleet Way lot</b><br>9470 Ulmerton Rd<br>Largo, FL<br>Some inventory is kept here.<br><a href="tel:+17275195955">727-519-5955</a></div>
     <div class="flinks"><a href="inventory.html">Inventory</a><a href="financing.html">Financing</a><a href="sell.html">Sell Your Truck</a><a href="contact.html">Contact and directions</a></div>
   </div>
   <div class="wrap fine">&copy; <span id="yr"></span> Fleet Way. Prices and availability subject to change. Tax, tag, title and dealer fees are extra.</div>
@@ -238,8 +238,8 @@ fetch('inventory.json').then(r => r.json()).then(all => {
     '<div class="bar"><a class="btn" id="bcall">Call now</a><a class="btn alt" id="btxt">Text us</a></div><div class="specs"><h2>Specs</h2><dl id="sp"></dl></div>' +
     '<p class="fine">Price and availability subject to change. Tax, tag, title and dealer fees are extra. Come see it and drive it before you decide.</p>';
   const sem = String(v.loc || '').toLowerCase().indexOf('ulmerton') < 0 && v.loc;
-  const addr = sem ? '10998 Seminole Blvd, Largo, FL' : '9470 Ulmerton Rd, Largo, FL';
-  document.getElementById('where').textContent = 'Call ahead so we have it pulled up and ready for you. This one is at ' + (sem ? 'our sister lot, Autos By Tom' : 'Fleet Way') + ', ' + addr + '.';
+  const addr = '10998 Seminole Blvd, Largo, FL';
+  document.getElementById('where').textContent = 'Call or text first so we can set a time and have it pulled up and ready for you. ' + (sem ? 'This one is at our Seminole lot (Autos By Tom), 10998 Seminole Blvd.' : 'This one is kept at our Ulmerton lot. Most appointments are at our Seminole lot, 10998 Seminole Blvd, and we bring it over for you.');
   document.getElementById('dir').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
   root.querySelector('h1').textContent = name;
   root.querySelector('.sub').textContent = [tc(v.config), v.color ? tc(v.color) : ''].filter(Boolean).join(' | ') + (v.config || v.color ? ' | ' : '') + 'Stock #' + v.stock;
