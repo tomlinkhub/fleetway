@@ -18,6 +18,13 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style id="fw-extra">
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px}
+.steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px;font-size:18px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#14181f;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:20px}
+.applycard{background:#fff;color:#14181f;border:1px solid #d9d5cb;border-top:6px solid var(--accent);border-radius:6px;padding:22px}
+.applycard .sec-h,.applycard li,.applycard b{color:#14181f}
+.applycard .note{color:#5b6370}
+.btn.big{display:block;text-align:center;font-size:24px;padding:16px 18px;margin-top:18px}
 .applybox{display:flex;gap:18px;align-items:center;justify-content:space-between;background:var(--steel);color:#f1efe9;border-left:6px solid var(--accent);padding:18px 22px;border-radius:4px;margin-bottom:30px}
 .applybox .btn{white-space:nowrap}
 @media (max-width:680px){.applybox{flex-direction:column;align-items:stretch;text-align:left}.applybox .btn{text-align:center}}
@@ -86,13 +93,12 @@ nav a:hover{color:var(--accent)}
     <nav>
       <a class="hide" href="inventory.html">Inventory</a>
       <a class="hide" href="financing.html">Financing</a>
-      <a class="hide" href="https://fleetwaytampabay.startyourcreditapproval.com/" target="_blank" rel="noopener">Apply</a>
       <a class="hide" href="sell.html">Sell Your Truck</a>
       <a class="hide" href="contact.html">Contact</a>
       <a class="btn" style="padding:8px 14px;font-size:17px" href="tel:+17275195955">Call 727-519-5955</a>
     </nav>
   </div>
-  <div class="mnav"><a href="inventory.html">Inventory</a><a href="financing.html">Financing</a><a href="https://fleetwaytampabay.startyourcreditapproval.com/" target="_blank" rel="noopener">Apply</a><a href="sell.html">Sell Your Truck</a><a href="contact.html">Contact</a></div>
+  <div class="mnav"><a href="inventory.html">Inventory</a><a href="financing.html">Financing</a><a href="sell.html">Sell Your Truck</a><a href="contact.html">Contact</a></div>
 </header>
 
 <style>
@@ -145,7 +151,7 @@ section.pad{padding:52px 0}
     <p>Used cargo vans, pickups, box trucks and utility vehicles for contractors, tradesmen and small fleets in Pinellas and all over Tampa Bay. Fair prices, no games.</p>
     <div class="row">
       <a class="btn" href="#inventory">See what's on the lot</a>
-      <a class="btn ghost" href="https://fleetwaytampabay.startyourcreditapproval.com/" target="_blank" rel="noopener">Apply online</a>
+      <a class="btn ghost" href="financing.html#apply">Apply online</a>
       <a class="btn ghost" href="#want">Tell us what you need</a>
     </div>
     <div class="hstat"><span><b id="hc">&nbsp;</b> units in stock</span><span>Largo, FL</span><a href="https://www.google.com/maps/search/?api=1&query=9470+Ulmerton+Rd+Largo+FL" target="_blank" rel="noopener">9470 Ulmerton Rd</a></div>
@@ -270,7 +276,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
   <div class="wrap fgrid">
     <div><b>Fleet Way</b><br>9470 Ulmerton Rd<br>Largo, FL<br><a href="tel:+17275195955">727-519-5955</a></div>
     <div><b>Sister lot: Autos By Tom</b><br>10998 Seminole Blvd<br>Largo, FL 33778<br><a href="tel:+17275195955">727-519-5955</a></div>
-    <div class="flinks"><a href="inventory.html">Inventory</a><a href="financing.html">Financing</a><a href="https://fleetwaytampabay.startyourcreditapproval.com/" target="_blank" rel="noopener">Apply online</a><a href="sell.html">Sell Your Truck</a><a href="contact.html">Contact and directions</a></div>
+    <div class="flinks"><a href="inventory.html">Inventory</a><a href="financing.html">Financing</a><a href="sell.html">Sell Your Truck</a><a href="contact.html">Contact and directions</a></div>
   </div>
   <div class="wrap fine">&copy; <span id="yr"></span> Fleet Way. Prices and availability subject to change. Tax, tag, title and dealer fees are extra.</div>
 </footer>
