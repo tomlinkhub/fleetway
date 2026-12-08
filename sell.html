@@ -35,6 +35,21 @@ input,select,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line
 .note{font-size:14px;color:var(--muted)}
 </style>
 <style>@media (max-width:680px){header .btn{white-space:nowrap;padding:8px 12px!important;font-size:16px!important}.logo{font-size:26px}}</style>
+<!-- Meta Pixel: dataset "Fleet Way Website" -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4676163092672754');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4676163092672754&ev=PageView&noscript=1"/></noscript>
 <style id="fw-extra">
 .steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px}
 .steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px;font-size:18px}
@@ -162,7 +177,7 @@ nav a:hover{color:var(--accent)}
   <div class="wrap fgrid">
     <div><b>Visit us by appointment</b><br>Autos By Tom<br>10998 Seminole Blvd<br>Largo, FL 33778<br><a href="tel:+17275195955">727-519-5955</a></div>
     <div><b>Fleet Way lot</b><br>9470 Ulmerton Rd<br>Largo, FL<br>Some inventory is kept here.<br><a href="tel:+17275195955">727-519-5955</a></div>
-    <div class="flinks"><a href="inventory.html">Inventory</a><a href="financing.html">Financing</a><a href="sell.html">Sell Your Truck</a><a href="contact.html">Contact and directions</a></div>
+    <div class="flinks"><a href="inventory.html">Inventory</a><a href="financing.html">Financing</a><a href="sell.html">Sell Your Truck</a><a href="contact.html">Contact and directions</a><a href="privacy.html">Privacy</a></div>
   </div>
   <div class="wrap fine">&copy; <span id="yr"></span> Fleet Way. Prices and availability subject to change. Tax, tag, title and dealer fees are extra.</div>
 </footer>
@@ -172,6 +187,13 @@ function wire(id,build){const f=document.getElementById(id);f.addEventListener('
 f.querySelector('.copy').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(window._m);ev.target.textContent='Copied';}catch(x){ev.target.textContent='Select and copy the text above';}});}
 document.getElementById('yr').textContent=new Date().getFullYear();
 wire('sf',()=>'Hi, this is '+n.value.trim()+'. I have a '+v.value.trim()+(m.value.trim()?' with about '+m.value.trim()+' miles':'')+' I want to sell or trade.'+(c.value.trim()?' '+c.value.trim():'')+' Best number: '+p.value.trim()+'. Send me photos next? I can bring it by.');
+</script>
+<script id="fw-track">
+document.addEventListener('click',function(e){try{if(!window.fbq)return;var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+if(h.indexOf('tel:')===0)fbq('track','Contact',{content_name:'Call'});
+else if(h.indexOf('sms:')===0)fbq('track','Contact',{content_name:'Text'});
+else if(h.indexOf('startyourcreditapproval')>-1)fbq('track','Lead',{content_name:'Credit application'});
+else if(h.indexOf('google.com/maps')>-1)fbq('track','FindLocation');}catch(x){}},true);
 </script>
 </body>
 </html>
