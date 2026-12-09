@@ -86,6 +86,7 @@ footer a{color:#c9ccd2}
 footer .wrap.fine{display:block;margin-top:22px;padding-top:16px;border-top:1px solid #232a35;font-size:13px;display:block}
 @media (max-width:680px){footer .wrap.fgrid{grid-template-columns:1fr}}
 </style>
+<link rel="canonical" id="cn" href="https://fleetwaytampabay.com/">
 </head>
 <body>
 
@@ -105,16 +106,17 @@ nav a:hover{color:var(--accent)}
 </style>
 <header>
   <div class="wrap">
-    <a class="logo" href="index.html">Fleet<span>Way</span></a>
+    <a class="logo" href="./">Fleet<span>Way</span></a>
     <nav>
-      <a class="hide" href="inventory.html">Inventory</a>
-      <a class="hide" href="financing.html">Financing</a>
-      <a class="hide" href="sell.html">Sell Your Truck</a>
-      <a class="hide" href="contact.html">Contact</a>
+      <a class="hide" href="inventory">Inventory</a>
+      <a class="hide" href="financing">Financing</a>
+      <a class="hide" href="sell">Sell Your Truck</a>
+      <a class="hide" href="about">About</a>
+      <a class="hide" href="contact">Contact</a>
       <a class="btn" style="padding:8px 14px;font-size:17px" href="tel:+17275195955">Call 727-519-5955</a>
     </nav>
   </div>
-  <div class="mnav"><a href="inventory.html">Inventory</a><a href="financing.html">Financing</a><a href="sell.html">Sell Your Truck</a><a href="contact.html">Contact</a></div>
+  <div class="mnav"><a href="inventory">Inventory</a><a href="financing">Financing</a><a href="sell">Sell Your Truck</a><a href="about">About</a><a href="contact">Contact</a></div>
 </header>
 
 <style>
@@ -167,7 +169,7 @@ section.pad{padding:52px 0}
     <p>Used cargo vans, pickups, box trucks and utility vehicles for contractors, tradesmen and small fleets in Pinellas and all over Tampa Bay. Fair prices, no games.</p>
     <div class="row">
       <a class="btn" href="#inventory">See what's on the lot</a>
-      <a class="btn ghost" href="financing.html#apply">Apply online</a>
+      <a class="btn ghost" href="financing#apply">Apply online</a>
       <a class="btn ghost" href="#want">Tell us what you need</a>
     </div>
     <div class="hstat"><span><b id="hc">&nbsp;</b> units in stock</span><span>Largo, FL</span><a href="https://www.google.com/maps/search/?api=1&query=10998+Seminole+Blvd+Largo+FL+33778" target="_blank" rel="noopener">10998 Seminole Blvd</a></div>
@@ -175,7 +177,7 @@ section.pad{padding:52px 0}
    <div class="hpics" id="hp" aria-label="Newest arrivals"></div>
   </div>
 </section>
-<div class="strip"><div class="wrap"><a href="inventory.html?type=TRUCK">Trucks</a><a href="inventory.html?type=VAN">Cargo vans</a><a href="inventory.html?type=SUV">SUVs</a><a href="inventory.html?max=10000">Under $10K</a><a href="inventory.html?max=15000">Under $15K</a><a href="inventory.html?max=20000">Under $20K</a></div></div>
+<div class="strip"><div class="wrap"><a href="inventory?type=TRUCK">Trucks</a><a href="inventory?type=VAN">Cargo vans</a><a href="inventory?type=SUV">SUVs</a><a href="inventory?max=10000">Under $10K</a><a href="inventory?max=15000">Under $15K</a><a href="inventory?max=20000">Under $20K</a></div></div>
 
 <style>
 section.pad{padding:68px 0}
@@ -275,7 +277,7 @@ textarea{min-height:90px;resize:vertical}
         <li>Minutes from Clearwater, St. Pete and Pinellas Park</li>
       </ul>
       <a class="btn" href="https://www.google.com/maps/search/?api=1&query=10998+Seminole+Blvd+Largo+FL+33778" target="_blank" rel="noopener">Get directions</a>
-      <p class="note" style="margin-top:14px">Fleet Way trucks are kept at our Ulmerton lot, 9470 Ulmerton Rd. Most of the time we bring the truck to Seminole to meet you.</p>
+      <p class="note" style="margin-top:14px">Fleet Way trucks are kept at our Ulmerton lot, 9470 Ulmerton Rd. Most of the time we move the truck over to Seminole so you can see it there.</p>
     </div>
     <div>
       <h3 style="font-size:32px;margin-bottom:10px">Built for people who work</h3>
@@ -293,7 +295,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
   <div class="wrap fgrid">
     <div><b>Visit us by appointment</b><br>Autos By Tom<br>10998 Seminole Blvd<br>Largo, FL 33778<br><a href="tel:+17275195955">727-519-5955</a></div>
     <div><b>Fleet Way lot</b><br>9470 Ulmerton Rd<br>Largo, FL<br>Some inventory is kept here.<br><a href="tel:+17275195955">727-519-5955</a></div>
-    <div class="flinks"><a href="inventory.html">Inventory</a><a href="financing.html">Financing</a><a href="sell.html">Sell Your Truck</a><a href="contact.html">Contact and directions</a><a href="privacy.html">Privacy</a></div>
+    <div class="flinks"><a href="inventory">Inventory</a><a href="financing">Financing</a><a href="sell">Sell Your Truck</a><a href="about">About us</a><a href="contact">Contact and directions</a><a href="privacy">Privacy</a></div>
   </div>
   <div class="wrap fine">&copy; <span id="yr"></span> Fleet Way. Prices and availability subject to change. Tax, tag, title and dealer fees are extra.</div>
 </footer>
@@ -306,7 +308,7 @@ function money(n){return '$' + Number(n).toLocaleString('en-US')}
 function card(v){
   const c = document.createElement('div'); c.className = 'card';
   const pid = v.photos ? v.photos.split(',')[0] : '';
-  const href = 'vehicle.html?stock=' + v.stock;
+  const href = 'vehicle?stock=' + v.stock;
   c.innerHTML = '<a class="ph" href="' + href + '">Photo coming soon</a><div class="b"><h3><a href="' + href + '" style="text-decoration:none"></a></h3><div class="meta"></div><div class="price"></div><a class="btn" href="' + href + '">View details</a></div>';
   if(pid){ const im = document.createElement('img'); im.alt = ''; im.src = 'images/' + v.stock + '-' + pid + '.jpg'; im.onload = () => { const p = c.querySelector('.ph'); p.textContent = ''; p.appendChild(im); }; }
   c.querySelector('h3 a').textContent = v.year + ' ' + tc(v.make) + ' ' + tc(v.model);
@@ -317,8 +319,8 @@ function card(v){
 fetch('inventory.json').then(r => r.json()).then(d => { if(Array.isArray(d)) d = {vehicles: d}; document.getElementById('hc').textContent = d.vehicles.length;
   inv.innerHTML = '';
   d.vehicles.slice().sort((a,b)=>b.stock-a.stock).slice(0, 8).forEach(v => inv.appendChild(card(v)));
-  const hp = document.getElementById('hp'); d.vehicles.slice().sort((a,b)=>b.stock-a.stock).filter(v=>v.photos).slice(0,4).forEach(v=>{ const a=document.createElement('a'); a.className='hp'; a.href='vehicle.html?stock='+v.stock; const im=document.createElement('img'); im.alt=''; im.src='images/'+v.stock+'-'+v.photos.split(',')[0]+'.jpg'; const sp=document.createElement('span'); sp.textContent=v.year+' '+tc(v.make)+' '+tc(v.model)+' '; const b=document.createElement('b'); b.textContent=money(v.price); sp.appendChild(b); a.appendChild(im); a.appendChild(sp); im.onerror=()=>a.remove(); hp.appendChild(a); });
-  const a = document.createElement('a'); a.className = 'btn'; a.href = 'inventory.html'; a.textContent = 'See all ' + d.vehicles.length + ' units';
+  const hp = document.getElementById('hp'); d.vehicles.slice().sort((a,b)=>b.stock-a.stock).filter(v=>v.photos).slice(0,4).forEach(v=>{ const a=document.createElement('a'); a.className='hp'; a.href='vehicle?stock='+v.stock; const im=document.createElement('img'); im.alt=''; im.src='images/'+v.stock+'-'+v.photos.split(',')[0]+'.jpg'; const sp=document.createElement('span'); sp.textContent=v.year+' '+tc(v.make)+' '+tc(v.model)+' '; const b=document.createElement('b'); b.textContent=money(v.price); sp.appendChild(b); a.appendChild(im); a.appendChild(sp); im.onerror=()=>a.remove(); hp.appendChild(a); });
+  const a = document.createElement('a'); a.className = 'btn'; a.href = 'inventory'; a.textContent = 'See all ' + d.vehicles.length + ' units';
   a.style.cssText = 'grid-column:1/-1;justify-self:start'; inv.appendChild(a);
 }).catch(() => {
   inv.innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>Fresh inventory going up</strong>Call or text ' + PHONE_TEXT + ' and tell us what you need.</div>';

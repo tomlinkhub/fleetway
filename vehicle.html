@@ -103,6 +103,7 @@ footer a{color:#c9ccd2}
 footer .wrap.fine{display:block;margin-top:22px;padding-top:16px;border-top:1px solid #232a35;font-size:13px;display:block}
 @media (max-width:680px){footer .wrap.fgrid{grid-template-columns:1fr}}
 </style>
+<link rel="canonical" id="cn" href="https://fleetwaytampabay.com/vehicle">
 </head>
 <body>
 
@@ -122,16 +123,17 @@ nav a:hover{color:var(--accent)}
 </style>
 <header>
   <div class="wrap">
-    <a class="logo" href="index.html">Fleet<span>Way</span></a>
+    <a class="logo" href="./">Fleet<span>Way</span></a>
     <nav>
-      <a class="hide" href="inventory.html">Inventory</a>
-      <a class="hide" href="financing.html">Financing</a>
-      <a class="hide" href="sell.html">Sell Your Truck</a>
-      <a class="hide" href="contact.html">Contact</a>
+      <a class="hide" href="inventory">Inventory</a>
+      <a class="hide" href="financing">Financing</a>
+      <a class="hide" href="sell">Sell Your Truck</a>
+      <a class="hide" href="about">About</a>
+      <a class="hide" href="contact">Contact</a>
       <a class="btn" style="padding:8px 14px;font-size:17px" href="tel:+17275195955">Call 727-519-5955</a>
     </nav>
   </div>
-  <div class="mnav"><a href="inventory.html">Inventory</a><a href="financing.html">Financing</a><a href="sell.html">Sell Your Truck</a><a href="contact.html">Contact</a></div>
+  <div class="mnav"><a href="inventory">Inventory</a><a href="financing">Financing</a><a href="sell">Sell Your Truck</a><a href="about">About</a><a href="contact">Contact</a></div>
 </header>
 
 <style>
@@ -206,7 +208,7 @@ html,body{overflow-x:hidden}
 .more h2{font-size:34px;margin-bottom:16px}
 </style>
 <div class="wrap">
-  <div class="crumb"><a href="inventory.html">&larr; All inventory</a></div>
+  <div class="crumb"><a href="inventory">&larr; All inventory</a></div>
   <div id="v"></div>
   <div class="more" id="more"></div>
 </div>
@@ -218,7 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
   <div class="wrap fgrid">
     <div><b>Visit us by appointment</b><br>Autos By Tom<br>10998 Seminole Blvd<br>Largo, FL 33778<br><a href="tel:+17275195955">727-519-5955</a></div>
     <div><b>Fleet Way lot</b><br>9470 Ulmerton Rd<br>Largo, FL<br>Some inventory is kept here.<br><a href="tel:+17275195955">727-519-5955</a></div>
-    <div class="flinks"><a href="inventory.html">Inventory</a><a href="financing.html">Financing</a><a href="sell.html">Sell Your Truck</a><a href="contact.html">Contact and directions</a><a href="privacy.html">Privacy</a></div>
+    <div class="flinks"><a href="inventory">Inventory</a><a href="financing">Financing</a><a href="sell">Sell Your Truck</a><a href="about">About us</a><a href="contact">Contact and directions</a><a href="privacy">Privacy</a></div>
   </div>
   <div class="wrap fine">&copy; <span id="yr"></span> Fleet Way. Prices and availability subject to change. Tax, tag, title and dealer fees are extra.</div>
 </footer>
@@ -235,7 +237,7 @@ fetch('inventory.json').then(r => r.json()).then(all => {
   if(!Array.isArray(all)) all = all.vehicles;
   const id = new URLSearchParams(location.search).get('stock');
   const v = all.find(x => String(x.stock) === String(id));
-  if(!v){ root.innerHTML = '<div class="empty" style="margin:30px 0"><strong>That one is gone or moved</strong>Call or text ' + PHONE + ' and tell us what you need. <br><br><a class="btn" href="inventory.html">See what is on the lot</a></div>'; return; }
+  if(!v){ root.innerHTML = '<div class="empty" style="margin:30px 0"><strong>That one is gone or moved</strong>Call or text ' + PHONE + ' and tell us what you need. <br><br><a class="btn" href="inventory">See what is on the lot</a></div>'; return; }
   const name = v.year + ' ' + tc(v.make) + ' ' + tc(v.model) + (v.trim ? ' ' + tc(v.trim) : '');
   document.title = name + ' | Fleet Way, Largo FL';
   const ids = pics(v);
@@ -248,18 +250,19 @@ fetch('inventory.json').then(r => r.json()).then(all => {
   ].filter(s => s[1]);
   root.innerHTML = '<div class="vwrap"><div class="gal"><div class="main" id="main"></div><div class="thumbs" id="th"></div></div>' +
     '<div class="vh"><h1></h1><div class="sub"></div><div class="price"></div><div class="miles"></div><div class="badges" id="bd"></div>' +
-    '<div class="cta"><a class="btn" id="call">Call ' + PHONE + '</a><a class="btn alt" id="txt">Text us about this one</a><a class="btn alt" target="_blank" rel="noopener" id="dir">Get directions</a><button class="btn alt" id="share" type="button">Copy link to share</button><a class="btn" style="grid-column:1/-1" href="financing.html#apply">Apply online</a></div>' +
+    '<div class="cta"><a class="btn" id="call">Call ' + PHONE + '</a><a class="btn alt" id="txt">Text us about this one</a><a class="btn alt" target="_blank" rel="noopener" id="dir">Get directions</a><button class="btn alt" id="share" type="button">Copy link to share</button><a class="btn" style="grid-column:1/-1" href="financing#apply">Apply online</a></div>' +
     '<p class="note" id="where"></p></div></div>' +
     '<div class="bar"><a class="btn" id="bcall">Call now</a><a class="btn alt" id="btxt">Text us</a></div><div class="specs"><h2>Specs</h2><dl id="sp"></dl></div>' +
     '<p class="fine">Price and availability subject to change. Tax, tag, title and dealer fees are extra. Come see it and drive it before you decide.</p>';
   const sem = String(v.loc || '').toLowerCase().indexOf('ulmerton') < 0 && v.loc;
   const addr = '10998 Seminole Blvd, Largo, FL';
-  document.getElementById('where').textContent = 'Call or text first so we can set a time and have it pulled up and ready for you. ' + (sem ? 'This one is at our Seminole lot (Autos By Tom), 10998 Seminole Blvd.' : 'This one is kept at our Ulmerton lot. Most appointments are at our Seminole lot, 10998 Seminole Blvd, and we bring it over for you.');
+  document.getElementById('where').textContent = 'Call or text first so we can set a time and have it pulled up and ready for you. ' + (sem ? 'This one is at our Seminole lot (Autos By Tom), 10998 Seminole Blvd.' : 'This one is kept at our Ulmerton lot. Most appointments are at our Seminole lot, 10998 Seminole Blvd, and we bring it over to Seminole for you to see.');
   document.getElementById('dir').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
   root.querySelector('h1').textContent = name;
   root.querySelector('.sub').textContent = [tc(v.config), v.color ? tc(v.color) : ''].filter(Boolean).join(' | ') + (v.config || v.color ? ' | ' : '') + 'Stock #' + v.stock;
   root.querySelector('.price').textContent = v.price ? money(v.price) : 'Call for price';
   window.__fwStock = String(v.stock);
+  try { var cn = document.getElementById('cn'); if (cn) cn.href = 'https://fleetwaytampabay.com/vehicle?stock=' + encodeURIComponent(v.stock); } catch (x) {}
   try {
     if (window.fbq && !window.__fwVC) {
       window.__fwVC = 1;
@@ -308,7 +311,7 @@ fetch('inventory.json').then(r => r.json()).then(all => {
   const others = all.filter(x => x.stock !== v.stock && x.type === v.type).slice(0, 3);
   if(others.length){
     const m = document.getElementById('more'); m.innerHTML = '<h2>More ' + tc(v.type) + 's on the lot</h2><div class="grid" id="mg"></div>';
-    others.forEach(o => { const a = document.createElement('a'); a.href = 'vehicle.html?stock=' + o.stock; a.className = 'card'; a.style.textDecoration = 'none';
+    others.forEach(o => { const a = document.createElement('a'); a.href = 'vehicle?stock=' + o.stock; a.className = 'card'; a.style.textDecoration = 'none';
       const p = pics(o)[0]; a.innerHTML = '<div class="ph">Photo coming soon</div><div class="b"><h3></h3><div class="price"></div></div>';
       if(p){ const im = document.createElement('img'); im.alt = ''; im.src = ph(o, 0); im.onload = () => { a.querySelector('.ph').textContent = ''; a.querySelector('.ph').appendChild(im); }; }
       a.querySelector('h3').textContent = o.year + ' ' + tc(o.make) + ' ' + tc(o.model); a.querySelector('.price').textContent = money(o.price); document.getElementById('mg').appendChild(a); });
