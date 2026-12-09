@@ -45,11 +45,11 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '4676163092672754');
+fbq('init', '4802073156688039');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=4676163092672754&ev=PageView&noscript=1"/></noscript>
+src="https://www.facebook.com/tr?id=4802073156688039&ev=PageView&noscript=1"/></noscript>
 <style id="fw-extra">
 .steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px}
 .steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px;font-size:18px}
@@ -219,10 +219,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 <script id="fw-track">
 document.addEventListener('click',function(e){try{if(!window.fbq)return;var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
-if(h.indexOf('tel:')===0)fbq('track','Contact',{content_name:'Call'});
-else if(h.indexOf('sms:')===0)fbq('track','Contact',{content_name:'Text'});
-else if(h.indexOf('startyourcreditapproval')>-1)fbq('track','Lead',{content_name:'Credit application'});
-else if(h.indexOf('google.com/maps')>-1)fbq('track','FindLocation');}catch(x){}},true);
+if(h.indexOf('tel:')===0||h.indexOf('sms:')===0){var p=window.__fwStock?{content_ids:[window.__fwStock],content_type:'vehicle'}:{};fbq('track','Contact',p);}}catch(x){}},true);
 </script>
 </body>
 </html>

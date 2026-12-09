@@ -45,11 +45,11 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '4676163092672754');
+fbq('init', '4802073156688039');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=4676163092672754&ev=PageView&noscript=1"/></noscript>
+src="https://www.facebook.com/tr?id=4802073156688039&ev=PageView&noscript=1"/></noscript>
 <style id="fw-extra">
 .steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px}
 .steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px;font-size:18px}
@@ -193,6 +193,8 @@ function card(v){
   c.querySelector('.price').textContent = v.price ? money(v.price) : 'Call for price';
   return c;
 }
+var __fwT, __fwLast = '';
+function fwSearch(ids){ clearTimeout(__fwT); if(!ids.length) return; __fwT = setTimeout(function(){ try { var k = ids.join(','); if(window.fbq && k !== __fwLast){ __fwLast = k; fbq('track', 'Search', { content_ids: ids, content_type: 'vehicle', postal_code: '33778' }); } } catch(x){} }, 900); }
 function draw(){
   const q = document.getElementById('q').value.toLowerCase(), ty = document.getElementById('ty').value, so = document.getElementById('so').value;
   const mx = document.getElementById('mx').value; let l = all.filter(v => (!ty || v.type === ty) && (!mx || v.price <= Number(mx)) && (!q || (v.year + ' ' + tc(v.make) + ' ' + tc(v.model) + ' ' + v.config + ' ' + v.stock).toLowerCase().includes(q)));
@@ -200,6 +202,7 @@ function draw(){
   const LB = {TRUCK:'Work trucks', VAN:'Cargo and work vans', SUV:'SUVs', SEDAN:'Cars'}; document.getElementById('h1').textContent = (ty ? (LB[ty] || tc(ty)) : 'Fleet Way inventory') + (mx ? ' under ' + money(mx) : '');
   l.sort(k); inv.innerHTML = '';
   document.getElementById('ct').textContent = l.length + ' of ' + all.length + ' units';
+  fwSearch(l.map(v => String(v.stock)));
   if(!l.length){inv.innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>Nothing matches</strong>Call 727-519-5955 and tell us what you need.</div>'; return}
   l.forEach(v => inv.appendChild(card(v)));
 }
@@ -215,10 +218,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 <script id="fw-track">
 document.addEventListener('click',function(e){try{if(!window.fbq)return;var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
-if(h.indexOf('tel:')===0)fbq('track','Contact',{content_name:'Call'});
-else if(h.indexOf('sms:')===0)fbq('track','Contact',{content_name:'Text'});
-else if(h.indexOf('startyourcreditapproval')>-1)fbq('track','Lead',{content_name:'Credit application'});
-else if(h.indexOf('google.com/maps')>-1)fbq('track','FindLocation');}catch(x){}},true);
+if(h.indexOf('tel:')===0||h.indexOf('sms:')===0){var p=window.__fwStock?{content_ids:[window.__fwStock],content_type:'vehicle'}:{};fbq('track','Contact',p);}}catch(x){}},true);
 </script>
 </body>
 </html>
