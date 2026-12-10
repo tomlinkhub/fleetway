@@ -197,9 +197,9 @@ html,body{overflow-x:hidden}
 @media (prefers-color-scheme:dark){.cta .btn.alt{background:#2c343f}}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
 .badge{border:1px solid var(--line);background:var(--card);padding:4px 10px;border-radius:99px;font-size:14px;font-weight:600}
-.cfx{display:flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;width:100%;margin:14px 0 10px;padding:8px 14px;background:#fff;border:1px solid var(--line);border-radius:6px;color:#111;text-decoration:none;font-weight:700;font-size:15px;line-height:1.2;text-align:center}
+.cfx{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:30px;padding:0 12px 0 8px;background:#fff;border:1px solid var(--line);border-radius:999px;color:#111;text-decoration:none;font-weight:700;font-size:13px;line-height:1;white-space:nowrap}
 .cfx:hover{box-shadow:0 0 0 2px var(--accent,#f2a900)}
-.cfx img{display:block;flex:none;height:36px;width:62px;object-fit:cover;object-position:left center}
+.cfx img{display:block;flex:none;height:22px;width:38px;object-fit:cover;object-position:left center}
 .desc{background:var(--card);border:1px solid var(--line);border-radius:6px;margin-top:14px}
 .desc h2{font-size:26px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .desc .dbody{padding:4px 16px 16px;max-width:800px}
@@ -297,7 +297,7 @@ fetch('inventory.json').then(r => r.json()).then(all => {
   root.querySelector('.miles').textContent = v.miles ? v.miles.toLocaleString('en-US') + ' miles' : '';
   const bd = document.getElementById('bd');
   [v.clean ? 'Clean title' : '', v.cond ? v.cond + ' condition' : '', tc(v.type)].filter(Boolean).forEach(t => { const s = document.createElement('span'); s.className = 'badge'; s.textContent = t; bd.appendChild(s); });
-  if(v.vin && String(v.vin).length === 17){ const cx = document.createElement('a'); cx.className = 'cfx'; cx.href = 'https://www.carfax.com/VehicleHistory/p/Report.cfx?partner=DVW_1&vin=' + encodeURIComponent(v.vin); cx.target = '_blank'; cx.rel = 'noopener nofollow'; cx.setAttribute('aria-label', 'View the free CARFAX report for this vehicle'); cx.innerHTML = '<img src="https://www.carfaxonline.com/assets/subscriber/showmethecarfax.jpg" alt="CARFAX"><span>View the free report</span>'; cx.querySelector('img').onerror = function(){ this.remove(); }; bd.insertAdjacentElement('afterend', cx); }
+  if(v.vin && String(v.vin).length === 17){ const cx = document.createElement('a'); cx.className = 'cfx'; cx.href = 'https://www.carfax.com/VehicleHistory/p/Report.cfx?partner=DVW_1&vin=' + encodeURIComponent(v.vin); cx.target = '_blank'; cx.rel = 'noopener nofollow'; cx.setAttribute('aria-label', 'View the free CARFAX report for this vehicle'); cx.innerHTML = '<img src="https://www.carfaxonline.com/assets/subscriber/showmethecarfax.jpg" alt="CARFAX"><span>Free CARFAX report</span>'; cx.querySelector('img').onerror = function(){ this.remove(); }; bd.appendChild(cx); }
   document.getElementById('call').href = 'tel:+1' + PHONE.replace(/[^0-9]/g, '');
   document.getElementById('txt').href = 'sms:' + SMS + '?&body=' + encodeURIComponent(msg);
   document.getElementById('bcall').href = document.getElementById('call').href; document.getElementById('btxt').href = document.getElementById('txt').href;
