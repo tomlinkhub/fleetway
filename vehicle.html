@@ -239,6 +239,51 @@ html,body{overflow-x:hidden}
 @media (prefers-color-scheme:dark){.loc .btn.alt{background:#2c343f}}
 .loc iframe{width:100%;height:100%;min-height:280px;border:0;display:block}
 @media (max-width:820px){.loc{grid-template-columns:minmax(0,1fr)}.loc iframe{min-height:240px}}
+/* v3 layout */
+.v-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:14px 0 20px;border-bottom:1px solid var(--line)}
+.v-head-left{min-width:0}
+.v-head h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.v-head .sub{color:var(--muted);margin:6px 0 12px;font-size:16px}
+.v-head .badges{margin:0}
+.v-head-right{text-align:right;flex-shrink:0}
+.v-head .price{font-family:'Barlow Condensed',sans-serif;font-size:clamp(44px,5.5vw,58px);font-weight:800;color:var(--accent-d);line-height:.95}
+.v-head .miles{font-weight:600;font-size:16px;margin-top:6px}
+.v-stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;padding:24px 0 30px;align-items:start}
+.v-stage>*{min-width:0}
+.v-side{position:sticky;top:84px}
+.action-card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:6px;padding:20px}
+.action-card h2{font-size:26px;margin-bottom:10px}
+.action-card .fin{margin:0 0 14px}
+.action-card .cta{margin-bottom:0}
+.cta .btn.full{grid-column:1/-1;font-size:22px;padding:14px}
+.cta .btn{padding:12px 10px;font-size:19px}
+.action-card .where{margin:16px 0 0;padding:12px 14px;background:var(--paper);border-left:4px solid var(--steel);border-radius:4px;color:var(--ink)}
+.qspecs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.qspec{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 14px}
+.qk{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+.qv{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;margin-top:2px;line-height:1.15;overflow-wrap:anywhere}
+.specs-sec{padding:14px 0 10px}
+.specs{margin-top:0;overflow:hidden}
+.specs-hdr{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--paper)}
+.specs-hdr h2{font-size:28px;padding:0;border:0}
+.specs-vin{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:.03em}
+.specs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.spec-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:16px}
+.spec-row:nth-child(odd){border-right:1px solid var(--line)}
+.spec-row .sk{color:var(--muted);flex-shrink:0}
+.spec-row .sv{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.desc{margin-top:0;margin-bottom:14px}
+@media (max-width:860px){
+ .v-head{flex-direction:column;align-items:flex-start;gap:10px;padding:10px 0 14px}
+ .v-head-right{text-align:left;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+ .v-stage{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px 0 20px}
+ .v-side{position:static}
+ .qspecs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .action-card{padding:16px}
+ .cta .btn.apply{grid-column:1/-1}
+ .specs-grid{grid-template-columns:1fr}
+ .spec-row:nth-child(odd){border-right:0}
+}
 .more{padding:0 0 60px}
 .more h2{font-size:34px;margin-bottom:16px}
 </style>
@@ -283,15 +328,21 @@ fetch('inventory.json').then(r => r.json()).then(all => {
     ['Transmission', tc(v.trans)], ['Drive', v.drive], ['Fuel', tc(v.fuel)], ['Exterior', tc(v.color)], ['Interior', tc(v.interior)],
     ['Condition', v.cond], ['GVW', v.gvw ? v.gvw.toLocaleString('en-US') + ' lbs' : ''], ['VIN', v.vin], ['Stock #', v.stock]
   ].filter(s => s[1]);
-  root.innerHTML = '<div class="vwrap"><div class="gal"><div class="main" id="main"></div><div class="thumbs" id="th"></div></div>' +
-    '<aside class="vh"><h1></h1><div class="sub"></div><div class="price"></div><div class="miles"></div><p class="fin">Financing available, including self-employed and business buyers.</p><div class="badges" id="bd"></div>' +
-    '<div class="cta"><a class="btn" id="call">Call ' + PHONE + '</a><a class="btn alt" id="txt">Text us about this one</a><a class="btn" style="grid-column:1/-1" href="financing#apply">Apply online</a><a class="btn alt" target="_blank" rel="noopener" id="dir">Get directions</a><button class="btn alt" id="share" type="button">Copy link to share</button></div>' +
-    '<p class="note where" id="where"></p></aside>' +
-    '<div class="rest"><div class="cfb" id="cfb" hidden></div><div class="desc" id="desc" hidden></div><div class="feats" id="feats" hidden></div><div class="specs"><h2>Specs</h2><dl id="sp"></dl></div>' +
-    '<p class="fine">Price and availability subject to change. Tax, tag, title and dealer fees are extra. Come see it and drive it before you decide.</p></div></div>' +
+  root.innerHTML =
+    '<section class="v-head"><div class="v-head-left"><h1></h1><div class="sub"></div><div class="badges" id="bd"></div></div><div class="v-head-right"><div class="price"></div><div class="miles"></div></div></section>' +
+    '<section class="v-stage"><div class="v-media"><div class="gal"><div class="main" id="main"></div><div class="thumbs" id="th"></div></div><div class="qspecs" id="qspecs"></div><div class="cfb" id="cfb" hidden></div></div>' +
+    '<aside class="v-side"><div class="action-card"><h2>Interested in this one?</h2><p class="fin">Financing available, including self-employed and business buyers.</p>' +
+    '<div class="cta"><a class="btn full" id="call">Call ' + PHONE + '</a><a class="btn alt" id="txt">Text us</a><a class="btn apply" href="financing#apply">Apply online</a><a class="btn alt" target="_blank" rel="noopener" id="dir">Directions</a><button class="btn alt" id="share" type="button">Copy link</button></div>' +
+    '<p class="note where" id="where"></p></div></aside></section>' +
+    '<div class="desc" id="desc" hidden></div><div class="feats" id="feats" hidden></div>' +
+    '<section class="specs-sec"><div class="specs"><div class="specs-hdr"><h2>Vehicle specifications</h2>' + (v.vin ? '<span class="specs-vin">VIN: ' + v.vin + '</span>' : '') + '</div><div class="specs-grid" id="sp"></div></div>' +
+    '<p class="fine">Price and availability subject to change. Tax, tag, title and dealer fees are extra. Come see it and drive it before you decide.</p></section>' +
     '<div class="bar"><a class="btn" id="bcall">Call now</a><a class="btn alt" id="btxt">Text us</a></div>' +
     '<section class="loc"><div class="li"><h2>Come see it</h2><p class="addr"><b>Autos By Tom</b><br>10998 Seminole Blvd<br>Largo, FL 33778</p><p class="note" style="margin:0">Call or text first and we will have it pulled up and ready. Fleet Way trucks are shown at this lot.</p><div class="row"><a class="btn" href="tel:+17275195955">Call ' + PHONE + '</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=10998%20Seminole%20Blvd%2C%20Largo%2C%20FL%2033778">Get directions</a></div></div>' +
     '<iframe title="Map to Autos By Tom" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=10998%20Seminole%20Blvd%2C%20Largo%2C%20FL%2033778&output=embed"></iframe></section>';
+  const quick = [['Mileage', v.miles ? v.miles.toLocaleString('en-US') + ' mi' : ''], ['Engine', v.engine || (v.cyl ? v.cyl + ' Cyl' : '')], ['Transmission', tc(v.trans)], ['Drivetrain', v.drive], ['Fuel', tc(v.fuel)], ['GVW', v.gvw ? v.gvw.toLocaleString('en-US') + ' lbs' : tc(v.config)]].filter(q => q[1]);
+  const qs = document.getElementById('qspecs');
+  if(!quick.length){ qs.style.display = 'none'; } else quick.forEach(q => { const b = document.createElement('div'); b.className = 'qspec'; b.innerHTML = '<div class="qk"></div><div class="qv"></div>'; b.querySelector('.qk').textContent = q[0]; b.querySelector('.qv').textContent = q[1]; qs.appendChild(b); });
   const sem = String(v.loc || '').toLowerCase().indexOf('ulmerton') < 0 && v.loc;
   const addr = '10998 Seminole Blvd, Largo, FL';
   document.getElementById('where').textContent = 'Call or text first so we can set a time and have it pulled up and ready for you. ' + (sem ? 'This one is at our Seminole lot (Autos By Tom), 10998 Seminole Blvd.' : 'This one is kept at our Ulmerton lot. Most appointments are at our Seminole lot, 10998 Seminole Blvd, and we bring it over to Seminole for you to see.');
@@ -330,7 +381,7 @@ fetch('inventory.json').then(r => r.json()).then(all => {
   document.getElementById('bcall').href = document.getElementById('call').href; document.getElementById('btxt').href = document.getElementById('txt').href;
   document.getElementById('share').onclick = async e => { try { await navigator.clipboard.writeText(location.href); e.target.textContent = 'Link copied'; } catch(x){ e.target.textContent = 'Copy the address bar link'; } };
   const sp = document.getElementById('sp');
-  specs.forEach(s => { sp.insertAdjacentHTML('beforeend', '<dt></dt><dd></dd>'); const n = sp.children.length; sp.children[n-2].textContent = s[0]; sp.children[n-1].textContent = s[1]; });
+  specs.forEach(s => { const r = document.createElement('div'); r.className = 'spec-row'; r.innerHTML = '<span class="sk"></span><span class="sv"></span>'; r.querySelector('.sk').textContent = s[0]; r.querySelector('.sv').textContent = s[1]; sp.appendChild(r); });
   // description (own file so the inventory page stays light)
   fetch('descriptions.json').then(r => r.ok ? r.json() : {}).then(m => {
     const b = m && m[String(v.stock)]; if(!b) return;
