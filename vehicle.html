@@ -156,8 +156,9 @@ nav a:hover{color:var(--accent)}
 <style>
 .crumb{padding:18px 0 0;font-size:15px;color:var(--muted)}
 .crumb a{color:var(--muted)}
-.vwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;padding:18px 0 50px;align-items:start}
-@media (max-width:820px){.vwrap{grid-template-columns:minmax(0,1fr);gap:16px}}
+.vwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"gal vh" "rest vh";grid-template-rows:auto 1fr;column-gap:30px;row-gap:16px;padding:18px 0 40px;align-items:start}
+.vwrap>.gal{grid-area:gal}.vwrap>.vh{grid-area:vh;position:sticky;top:84px;align-self:start;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:6px;padding:20px 22px}.vwrap>.rest{grid-area:rest;min-width:0}
+@media (max-width:820px){.vwrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"gal" "vh" "rest";grid-template-rows:auto;gap:16px}.vwrap>.vh{position:static;padding:16px}}
 .vwrap>*{min-width:0}
 html,body{overflow-x:hidden}
 .bar{display:none}
@@ -191,7 +192,7 @@ html,body{overflow-x:hidden}
 .vh .sub{color:var(--muted);margin:6px 0 14px}
 .vh .price{font-family:'Barlow Condensed',sans-serif;font-size:56px;font-weight:800;color:var(--accent-d);line-height:1}
 .vh .miles{font-weight:600;margin:4px 0 18px}
-.cta{display:grid;gap:10px;margin-bottom:14px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .cta .btn{text-align:center}
 .cta .btn.alt{background:var(--steel);color:#f1efe9}
 @media (prefers-color-scheme:dark){.cta .btn.alt{background:#2c343f}}
@@ -218,6 +219,26 @@ html,body{overflow-x:hidden}
 .specs dt{color:var(--muted)}
 .specs dt:nth-last-child(2),.specs dd:last-child{border-bottom:0}
 .fine{font-size:14px;color:var(--muted);margin-top:14px}
+.fin{margin:0 0 14px;padding:10px 12px;border-left:4px solid var(--accent);background:rgba(242,169,0,.10);font-size:15px;font-weight:600}
+.vh .where{margin-top:12px}
+.rest>*:first-child{margin-top:0}
+.feats{background:var(--card);border:1px solid var(--line);border-radius:6px;margin-top:14px}
+.feats h2{font-size:26px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.feats ul{list-style:none;margin:0;padding:10px 16px 6px;columns:2;column-gap:28px}
+.feats li{break-inside:avoid;padding:5px 0 5px 20px;position:relative;font-size:16px}
+.feats li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:8px;background:var(--accent)}
+.feats.cut ul{max-height:190px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.feats button{display:block;margin:4px 16px 14px;background:none;border:0;color:var(--accent-d);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:6px 0}
+@media (max-width:680px){.feats ul{columns:1}}
+.loc{margin:10px 0 36px;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.loc .li{padding:20px 22px}
+.loc h2{font-size:30px;margin-bottom:8px}
+.loc .addr{font-size:19px;margin:0 0 6px}
+.loc .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.loc .btn.alt{background:var(--steel);color:#f1efe9}
+@media (prefers-color-scheme:dark){.loc .btn.alt{background:#2c343f}}
+.loc iframe{width:100%;height:100%;min-height:280px;border:0;display:block}
+@media (max-width:820px){.loc{grid-template-columns:minmax(0,1fr)}.loc iframe{min-height:240px}}
 .more{padding:0 0 60px}
 .more h2{font-size:34px;margin-bottom:16px}
 </style>
@@ -263,11 +284,14 @@ fetch('inventory.json').then(r => r.json()).then(all => {
     ['Condition', v.cond], ['GVW', v.gvw ? v.gvw.toLocaleString('en-US') + ' lbs' : ''], ['VIN', v.vin], ['Stock #', v.stock]
   ].filter(s => s[1]);
   root.innerHTML = '<div class="vwrap"><div class="gal"><div class="main" id="main"></div><div class="thumbs" id="th"></div></div>' +
-    '<div class="vh"><h1></h1><div class="sub"></div><div class="price"></div><div class="miles"></div><div class="badges" id="bd"></div>' +
-    '<div class="cta"><a class="btn" id="call">Call ' + PHONE + '</a><a class="btn alt" id="txt">Text us about this one</a><a class="btn alt" target="_blank" rel="noopener" id="dir">Get directions</a><button class="btn alt" id="share" type="button">Copy link to share</button><a class="btn" style="grid-column:1/-1" href="financing#apply">Apply online</a></div>' +
-    '<p class="note" id="where"></p></div></div>' +
-    '<div class="bar"><a class="btn" id="bcall">Call now</a><a class="btn alt" id="btxt">Text us</a></div><div class="cfb" id="cfb" hidden></div><div class="desc" id="desc" hidden></div><div class="specs"><h2>Specs</h2><dl id="sp"></dl></div>' +
-    '<p class="fine">Price and availability subject to change. Tax, tag, title and dealer fees are extra. Come see it and drive it before you decide.</p>';
+    '<aside class="vh"><h1></h1><div class="sub"></div><div class="price"></div><div class="miles"></div><p class="fin">Financing available, including self-employed and business buyers.</p><div class="badges" id="bd"></div>' +
+    '<div class="cta"><a class="btn" id="call">Call ' + PHONE + '</a><a class="btn alt" id="txt">Text us about this one</a><a class="btn" style="grid-column:1/-1" href="financing#apply">Apply online</a><a class="btn alt" target="_blank" rel="noopener" id="dir">Get directions</a><button class="btn alt" id="share" type="button">Copy link to share</button></div>' +
+    '<p class="note where" id="where"></p></aside>' +
+    '<div class="rest"><div class="cfb" id="cfb" hidden></div><div class="desc" id="desc" hidden></div><div class="feats" id="feats" hidden></div><div class="specs"><h2>Specs</h2><dl id="sp"></dl></div>' +
+    '<p class="fine">Price and availability subject to change. Tax, tag, title and dealer fees are extra. Come see it and drive it before you decide.</p></div></div>' +
+    '<div class="bar"><a class="btn" id="bcall">Call now</a><a class="btn alt" id="btxt">Text us</a></div>' +
+    '<section class="loc"><div class="li"><h2>Come see it</h2><p class="addr"><b>Autos By Tom</b><br>10998 Seminole Blvd<br>Largo, FL 33778</p><p class="note" style="margin:0">Call or text first and we will have it pulled up and ready. Fleet Way trucks are shown at this lot.</p><div class="row"><a class="btn" href="tel:+17275195955">Call ' + PHONE + '</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=10998%20Seminole%20Blvd%2C%20Largo%2C%20FL%2033778">Get directions</a></div></div>' +
+    '<iframe title="Map to Autos By Tom" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=10998%20Seminole%20Blvd%2C%20Largo%2C%20FL%2033778&output=embed"></iframe></section>';
   const sem = String(v.loc || '').toLowerCase().indexOf('ulmerton') < 0 && v.loc;
   const addr = '10998 Seminole Blvd, Largo, FL';
   document.getElementById('where').textContent = 'Call or text first so we can set a time and have it pulled up and ready for you. ' + (sem ? 'This one is at our Seminole lot (Autos By Tom), 10998 Seminole Blvd.' : 'This one is kept at our Ulmerton lot. Most appointments are at our Seminole lot, 10998 Seminole Blvd, and we bring it over to Seminole for you to see.');
@@ -330,6 +354,17 @@ fetch('inventory.json').then(r => r.json()).then(all => {
     if(body.children.length) box.hidden = false;
   }).catch(() => {});
   { const bm = {'1-Owner':['images/carfax-1owner.png','CARFAX 1-Owner'],'Well Maintained':['images/carfax-wellmaintained.png','CARFAX Well Maintained'],'Great Value':['images/carfax-greatvalue.png','CARFAX Great Value']}; const names = String(v.badges || '').split(',').map(s => s.trim()).filter(s => bm[s]); const cb = document.getElementById('cfb'); if(cb && names.length && v.vin && String(v.vin).length === 17){ names.forEach(n => { const a = document.createElement('a'); a.href = 'https://www.carfax.com/VehicleHistory/p/Report.cfx?partner=DVW_1&vin=' + encodeURIComponent(v.vin); a.target = '_blank'; a.rel = 'noopener nofollow'; a.setAttribute('aria-label', bm[n][1] + ' - view the report'); const im = document.createElement('img'); im.src = bm[n][0]; im.alt = bm[n][1]; a.appendChild(im); cb.appendChild(a); }); cb.hidden = false; } }
+  // features (own file, curated list)
+  fetch('features.json').then(r => r.ok ? r.json() : {}).then(m => {
+    const b = m && m[String(v.stock)]; if(!b) return;
+    let txt = ''; try { txt = new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0))); } catch(x) { return; }
+    const items = txt.replace(/\r/g, '').split('\n').map(l => l.replace(/^[-*\u2022]\s*/, '').trim()).filter(Boolean);
+    if(!items.length) return;
+    const box = document.getElementById('feats'); box.innerHTML = '<h2>Features and equipment</h2><ul></ul>';
+    const ul = box.querySelector('ul'); items.forEach(i => { const li = document.createElement('li'); li.textContent = i; ul.appendChild(li); });
+    if(items.length > 8){ box.classList.add('cut'); const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = 'Show all ' + items.length; bt.onclick = () => { const c = box.classList.toggle('cut'); bt.textContent = c ? 'Show all ' + items.length : 'Show less'; }; box.appendChild(bt); }
+    box.hidden = false;
+  }).catch(() => {});
   // gallery
   const main = document.getElementById('main'), th = document.getElementById('th'); let cur = 0;
   function show(i){ cur = (i + ids.length) % ids.length; main.querySelector('img').src = ph(v, cur); [...th.children].forEach((t, j) => t.classList.toggle('on', j === cur)); }
@@ -346,7 +381,7 @@ fetch('inventory.json').then(r => r.json()).then(all => {
   const ld = { '@context': 'https://schema.org', '@type': 'Vehicle', name: name, vehicleIdentificationNumber: v.vin || undefined, mileageFromOdometer: v.miles ? { '@type': 'QuantitativeValue', value: v.miles, unitCode: 'SMI' } : undefined, modelDate: String(v.year), brand: tc(v.make), offers: v.price ? { '@type': 'Offer', price: v.price, priceCurrency: 'USD', availability: 'https://schema.org/InStock' } : undefined };
   const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
   // more from the lot
-  const others = all.filter(x => x.stock !== v.stock && x.type === v.type).slice(0, 3);
+  const others = all.filter(x => x.stock !== v.stock && x.type === v.type && pics(x).length).sort((a, b) => Math.abs((a.price || 0) - (v.price || 0)) - Math.abs((b.price || 0) - (v.price || 0))).slice(0, 4);
   if(others.length){
     const m = document.getElementById('more'); m.innerHTML = '<h2>More ' + tc(v.type) + 's on the lot</h2><div class="grid" id="mg"></div>';
     others.forEach(o => { const a = document.createElement('a'); a.href = 'vehicle?stock=' + o.stock; a.className = 'card'; a.style.textDecoration = 'none';
