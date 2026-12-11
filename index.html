@@ -144,8 +144,11 @@ nav a:hover{color:var(--accent)}
 .hp b{color:var(--accent)}
 @media (max-width:900px){.hgrid{grid-template-columns:1fr}.hpics{display:none}}
 .hrot{display:none}
+.hero p.hsub{display:none}
 @media (max-width:680px){
- .hrot{display:block;position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#2b323d;margin:14px 0 4px;text-decoration:none;border:1px solid #3a4452}
+ .hrot{display:block;position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#2b323d;margin:14px 0 20px;text-decoration:none;border:1px solid #3a4452}
+ .hero p.hsub{display:block;margin:10px 0 0;font-size:22px;font-weight:600;color:#f1efe9;line-height:1.2}
+ .hero .htext>p:not(.hsub){display:none}
  .hrot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
  .hrot img.on{opacity:1}
  .hrot span{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(transparent,rgba(10,12,16,.9));color:#f1efe9;padding:28px 12px 9px;font-family:'Barlow Condensed',sans-serif;font-size:22px;text-transform:uppercase;line-height:1.1}
@@ -179,6 +182,7 @@ section.pad{padding:52px 0}
   <div class="wrap hgrid">
    <div class="htext">
     <h1>Work trucks that <em>earn their keep</em></h1>
+    <p class="hsub">Fair prices, no games.</p>
     <a class="hrot" id="hrot" href="inventory" hidden aria-label="Featured truck"><img alt=""><img alt=""><span></span></a>
     <p>Used cargo vans, pickups, box trucks and utility vehicles for contractors, tradesmen and small fleets in Pinellas and all over Tampa Bay. Fair prices, no games.</p>
     <div class="row">
