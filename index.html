@@ -138,19 +138,13 @@ nav a:hover{color:var(--accent)}
 .hp span{position:absolute;left:0;bottom:0;right:0;background:linear-gradient(transparent,rgba(10,12,16,.9));color:#f1efe9;padding:26px 10px 8px;font-family:'Barlow Condensed',sans-serif;font-size:20px;text-transform:uppercase;line-height:1.1}
 .hp b{color:var(--accent)}
 @media (max-width:900px){.hgrid{grid-template-columns:1fr}.hpics{display:none}}
+.hrot{display:none}
 @media (max-width:680px){
- .hgrid{display:flex;flex-direction:column;gap:0}
- .htext{display:contents}
- .hero h1{order:1}
- .hero p{order:2;margin:10px 0 16px;align-self:flex-start;text-align:left}
- .hero p .long{display:none}
- .hpics{order:3;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:0 -20px 18px;padding:0 20px;scrollbar-width:none}
- .hpics::-webkit-scrollbar{display:none}
- .hpics .hp{flex:none;width:84%;aspect-ratio:16/10;scroll-snap-align:start}
- .hero .row{order:4;display:grid;grid-template-columns:1fr 1fr;gap:10px}
- .hero .row .btn:first-child{grid-column:1/-1}
- .hero .row .btn{padding:13px 8px;font-size:19px}
- .hstat{order:5}
+ .hrot{display:block;position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#2b323d;margin:0 0 18px;text-decoration:none}
+ .hrot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+ .hrot img.on{opacity:1}
+ .hrot span{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(transparent,rgba(10,12,16,.9));color:#f1efe9;padding:28px 12px 9px;font-family:'Barlow Condensed',sans-serif;font-size:22px;text-transform:uppercase;line-height:1.1}
+ .hrot b{color:var(--accent)}
 }
 section.pad{padding:52px 0}
 .hstat{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline;margin-top:22px;font-size:15px;color:#b9bdc6}
@@ -177,10 +171,11 @@ section.pad{padding:52px 0}
 }
 </style>
 <section class="hero" id="top">
+  <div class="wrap"><a class="hrot" id="hrot" href="inventory" hidden aria-label="Featured truck"><img alt=""><img alt=""><span></span></a></div>
   <div class="wrap hgrid">
    <div class="htext">
     <h1>Work trucks that <em>earn their keep</em></h1>
-    <p><span class="long">Used cargo vans, pickups, box trucks and utility vehicles for contractors, tradesmen and small fleets in Pinellas and all over Tampa Bay. </span>Fair prices, no games.</p>
+    <p>Used cargo vans, pickups, box trucks and utility vehicles for contractors, tradesmen and small fleets in Pinellas and all over Tampa Bay. Fair prices, no games.</p>
     <div class="row">
       <a class="btn" href="#inventory">See what's on the lot</a>
       <a class="btn ghost" href="financing#apply">Apply online</a>
@@ -334,6 +329,22 @@ fetch('inventory.json').then(r => r.json()).then(d => { if(Array.isArray(d)) d =
   inv.innerHTML = '';
   d.vehicles.slice().sort((a,b)=>b.stock-a.stock).slice(0, 8).forEach(v => inv.appendChild(card(v)));
   const hp = document.getElementById('hp'); d.vehicles.slice().sort((a,b)=>b.stock-a.stock).filter(v=>v.photos).slice(0,4).forEach(v=>{ const a=document.createElement('a'); a.className='hp'; a.href='vehicle?stock='+v.stock; const im=document.createElement('img'); im.alt=''; im.src='images/'+v.stock+'-'+v.photos.split(',')[0]+'.jpg'; const sp=document.createElement('span'); sp.textContent=v.year+' '+tc(v.make)+' '+tc(v.model)+' '; const b=document.createElement('b'); b.textContent=money(v.price); sp.appendChild(b); a.appendChild(im); a.appendChild(sp); im.onerror=()=>a.remove(); hp.appendChild(a); });
+  try {
+    const list = d.vehicles.filter(v => v.photos).sort(() => Math.random() - .5);
+    const box = document.getElementById('hrot'), ims = box.querySelectorAll('img'), cap = box.querySelector('span');
+    if(list.length){
+      let i = 0, f = 0;
+      const src = v => 'images/' + v.stock + '-' + v.photos.split(',')[0] + '.jpg';
+      const show = () => {
+        const v = list[i % list.length], im = ims[f], other = ims[1 - f];
+        im.onload = () => { box.hidden = false; im.classList.add('on'); other.classList.remove('on'); box.href = 'vehicle?stock=' + v.stock; cap.textContent = v.year + ' ' + tc(v.make) + ' ' + tc(v.model) + ' '; const b = document.createElement('b'); b.textContent = v.price ? money(v.price) : ''; cap.appendChild(b); f = 1 - f; };
+        im.onerror = () => { i++; if(i < list.length * 2) show(); };
+        im.src = src(v);
+      };
+      show();
+      if(!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) setInterval(() => { i++; show(); }, 4500);
+    }
+  } catch (x) {}
   const a = document.createElement('a'); a.className = 'btn'; a.href = 'inventory'; a.textContent = 'See all ' + d.vehicles.length + ' units';
   a.style.cssText = 'grid-column:1/-1;justify-self:start'; inv.appendChild(a);
 }).catch(() => {
