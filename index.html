@@ -138,6 +138,20 @@ nav a:hover{color:var(--accent)}
 .hp span{position:absolute;left:0;bottom:0;right:0;background:linear-gradient(transparent,rgba(10,12,16,.9));color:#f1efe9;padding:26px 10px 8px;font-family:'Barlow Condensed',sans-serif;font-size:20px;text-transform:uppercase;line-height:1.1}
 .hp b{color:var(--accent)}
 @media (max-width:900px){.hgrid{grid-template-columns:1fr}.hpics{display:none}}
+@media (max-width:680px){
+ .hgrid{display:flex;flex-direction:column;gap:0}
+ .htext{display:contents}
+ .hero h1{order:1}
+ .hero p{order:2;margin:10px 0 16px;align-self:flex-start;text-align:left}
+ .hero p .long{display:none}
+ .hpics{order:3;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:0 -20px 18px;padding:0 20px;scrollbar-width:none}
+ .hpics::-webkit-scrollbar{display:none}
+ .hpics .hp{flex:none;width:84%;aspect-ratio:16/10;scroll-snap-align:start}
+ .hero .row{order:4;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .hero .row .btn:first-child{grid-column:1/-1}
+ .hero .row .btn{padding:13px 8px;font-size:19px}
+ .hstat{order:5}
+}
 section.pad{padding:52px 0}
 .hstat{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline;margin-top:22px;font-size:15px;color:#b9bdc6}
 .hstat b{color:var(--accent);font-family:'Barlow Condensed',sans-serif;font-size:22px;letter-spacing:.02em}
@@ -166,7 +180,7 @@ section.pad{padding:52px 0}
   <div class="wrap hgrid">
    <div class="htext">
     <h1>Work trucks that <em>earn their keep</em></h1>
-    <p>Used cargo vans, pickups, box trucks and utility vehicles for contractors, tradesmen and small fleets in Pinellas and all over Tampa Bay. Fair prices, no games.</p>
+    <p><span class="long">Used cargo vans, pickups, box trucks and utility vehicles for contractors, tradesmen and small fleets in Pinellas and all over Tampa Bay. </span>Fair prices, no games.</p>
     <div class="row">
       <a class="btn" href="#inventory">See what's on the lot</a>
       <a class="btn ghost" href="financing#apply">Apply online</a>
