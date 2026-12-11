@@ -104,6 +104,8 @@ footer .wrap.fine{display:block;margin-top:22px;padding-top:16px;border-top:1px 
 @media (max-width:680px){footer .wrap.fgrid{grid-template-columns:1fr}}
 </style>
 <link rel="canonical" id="cn" href="https://fleetwaytampabay.com/vehicle">
+<style>.logos{display:flex;align-items:center;gap:12px;min-width:0}.lsep{flex:none;width:2px;height:26px;background:var(--accent);opacity:.7;transform:skewX(-14deg)}
+@media (max-width:680px){.logos{gap:8px}.logos .logo{font-size:18px;letter-spacing:.01em}.lsep{height:18px}}</style>
 </head>
 <body>
 
@@ -123,7 +125,7 @@ nav a:hover{color:var(--accent)}
 </style>
 <header>
   <div class="wrap">
-    <a class="logo" href="./">Fleet<span>Way</span></a>
+    <div class="logos"><a class="logo" href="./">Fleet<span>Way</span></a><i class="lsep" aria-hidden="true"></i><a class="logo" href="./" aria-label="Autos By Tom">Autos<span>ByTom</span></a></div>
     <nav>
       <a class="hide" href="inventory">Inventory</a>
       <a class="hide" href="financing">Financing</a>
@@ -298,8 +300,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 </style>
 <footer>
   <div class="wrap fgrid">
-    <div><b>Visit us by appointment</b><br>Autos By Tom<br>10998 Seminole Blvd<br>Largo, FL 33778<br><a href="tel:+17275195955">727-519-5955</a></div>
-    <div><b>Fleet Way lot</b><br>9470 Ulmerton Rd<br>Largo, FL<br>Some inventory is kept here.<br><a href="tel:+17275195955">727-519-5955</a></div>
+    <div><b>Autos By Tom</b><br>10998 Seminole Blvd<br>Largo, FL 33778<br><a href="tel:+17275195955">727-519-5955</a></div>
+    <div><b>Fleet Way</b><br>9470 Ulmerton Rd<br>Largo, FL<br><a href="tel:+17275195955">727-519-5955</a></div>
     <div class="flinks"><a href="inventory">Inventory</a><a href="financing">Financing</a><a href="sell">Sell Your Truck</a><a href="about">About us</a><a href="contact">Contact and directions</a><a href="privacy">Privacy</a></div>
   </div>
   <div class="wrap fine">&copy; <span id="yr"></span> Fleet Way. Prices and availability subject to change. Tax, tag, title and dealer fees are extra.</div>
@@ -338,14 +340,14 @@ fetch('inventory.json').then(r => r.json()).then(all => {
     '<section class="specs-sec"><div class="specs"><div class="specs-hdr"><h2>Vehicle specifications</h2>' + (v.vin ? '<span class="specs-vin">VIN: ' + v.vin + '</span>' : '') + '</div><div class="specs-grid" id="sp"></div></div>' +
     '<p class="fine">Price and availability subject to change. Tax, tag, title and dealer fees are extra. Come see it and drive it before you decide.</p></section>' +
     '<div class="bar"><a class="btn" id="bcall">Call now</a><a class="btn alt" id="btxt">Text us</a></div>' +
-    '<section class="loc"><div class="li"><h2>Come see it</h2><p class="addr"><b>Autos By Tom</b><br>10998 Seminole Blvd<br>Largo, FL 33778</p><p class="note" style="margin:0">Call or text first and we will have it pulled up and ready. Fleet Way trucks are shown at this lot.</p><div class="row"><a class="btn" href="tel:+17275195955">Call ' + PHONE + '</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=10998%20Seminole%20Blvd%2C%20Largo%2C%20FL%2033778">Get directions</a></div></div>' +
+    '<section class="loc"><div class="li"><h2>Come see it</h2><p class="addr"><b>Autos By Tom</b><br>10998 Seminole Blvd<br>Largo, FL 33778</p><p class="note" style="margin:0">Call or text first and we will have it pulled up and ready. Fleet Way and Autos By Tom are the same dealership.</p><div class="row"><a class="btn" href="tel:+17275195955">Call ' + PHONE + '</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=10998%20Seminole%20Blvd%2C%20Largo%2C%20FL%2033778">Get directions</a></div></div>' +
     '<iframe title="Map to Autos By Tom" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=10998%20Seminole%20Blvd%2C%20Largo%2C%20FL%2033778&output=embed"></iframe></section>';
   const quick = [['Mileage', v.miles ? v.miles.toLocaleString('en-US') + ' mi' : ''], ['Engine', v.engine || (v.cyl ? v.cyl + ' Cyl' : '')], ['Transmission', tc(v.trans)], ['Drivetrain', v.drive], ['Fuel', tc(v.fuel)], ['GVW', v.gvw ? v.gvw.toLocaleString('en-US') + ' lbs' : tc(v.config)]].filter(q => q[1]);
   const qs = document.getElementById('qspecs');
   if(!quick.length){ qs.style.display = 'none'; } else quick.forEach(q => { const b = document.createElement('div'); b.className = 'qspec'; b.innerHTML = '<div class="qk"></div><div class="qv"></div>'; b.querySelector('.qk').textContent = q[0]; b.querySelector('.qv').textContent = q[1]; qs.appendChild(b); });
   const sem = String(v.loc || '').toLowerCase().indexOf('ulmerton') < 0 && v.loc;
   const addr = '10998 Seminole Blvd, Largo, FL';
-  document.getElementById('where').textContent = 'Call or text first so we can set a time and have it pulled up and ready for you. ' + (sem ? 'This one is at our Seminole lot (Autos By Tom), 10998 Seminole Blvd.' : 'This one is kept at our Ulmerton lot. Most appointments are at our Seminole lot, 10998 Seminole Blvd, and we bring it over to Seminole for you to see.');
+  document.getElementById('where').textContent = 'Call or text first so we can set a time and have it pulled up and ready for you.';
   document.getElementById('dir').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
   root.querySelector('h1').textContent = name;
   root.querySelector('.sub').textContent = [tc(v.config), v.color ? tc(v.color) : ''].filter(Boolean).join(' | ') + (v.config || v.color ? ' | ' : '') + 'Stock #' + v.stock;
