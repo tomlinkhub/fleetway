@@ -136,23 +136,19 @@ nav a:hover{color:var(--accent)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}
 .hero{padding:56px 0 52px}
 .hero h1{max-width:none;font-size:clamp(46px,6vw,84px)}
-.hpics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hp{position:relative;display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#2b323d}
-.hp img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-.hp:hover img{transform:scale(1.04)}
-.hp span{position:absolute;left:0;bottom:0;right:0;background:linear-gradient(transparent,rgba(10,12,16,.9));color:#f1efe9;padding:26px 10px 8px;font-family:'Barlow Condensed',sans-serif;font-size:20px;text-transform:uppercase;line-height:1.1}
-.hp b{color:var(--accent)}
-@media (max-width:900px){.hgrid{grid-template-columns:1fr}.hpics{display:none}}
-.hrot{display:none}
+@media (max-width:900px){.hgrid{grid-template-columns:1fr}}
+.hrot{display:none;position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#2b323d;margin:14px 0 20px;text-decoration:none;border:1px solid #3a4452}
+.hrot[hidden]{display:none!important}
+.hrot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.hrot img.on{opacity:1}
+.hrot span{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(transparent,rgba(10,12,16,.9));color:#f1efe9;padding:28px 12px 9px;font-family:'Barlow Condensed',sans-serif;font-size:22px;text-transform:uppercase;line-height:1.1}
+.hrot b{color:var(--accent)}
 .hero p.hsub{display:none}
+@media (max-width:900px){.hrot:not(.hrot-d){display:block}}
+@media (min-width:901px){.hrot-d{display:block;aspect-ratio:4/3;margin:0}.hrot-d span{font-size:30px;padding:46px 18px 14px}}
 @media (max-width:680px){
- .hrot{display:block;position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#2b323d;margin:14px 0 20px;text-decoration:none;border:1px solid #3a4452}
  .hero p.hsub{display:block;margin:10px 0 0;font-size:22px;font-weight:600;color:#f1efe9;line-height:1.2}
  .hero .htext>p:not(.hsub){display:none}
- .hrot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
- .hrot img.on{opacity:1}
- .hrot span{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(transparent,rgba(10,12,16,.9));color:#f1efe9;padding:28px 12px 9px;font-family:'Barlow Condensed',sans-serif;font-size:22px;text-transform:uppercase;line-height:1.1}
- .hrot b{color:var(--accent)}
 }
 section.pad{padding:52px 0}
 .hstat{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline;margin-top:22px;font-size:15px;color:#b9bdc6}
@@ -192,7 +188,7 @@ section.pad{padding:52px 0}
     </div>
     <div class="hstat"><span><b id="hc">&nbsp;</b> units in stock</span><span>Largo, FL</span><a href="https://www.google.com/maps/search/?api=1&query=10998+Seminole+Blvd+Largo+FL+33778" target="_blank" rel="noopener">10998 Seminole Blvd</a></div>
    </div>
-   <div class="hpics" id="hp" aria-label="Newest arrivals"></div>
+   <a class="hrot hrot-d" id="hrotd" href="inventory" hidden aria-label="Featured truck"><img alt=""><img alt=""><span></span></a>
   </div>
 </section>
 <div class="strip"><div class="wrap"><a href="inventory?type=TRUCK">Trucks</a><a href="inventory?type=VAN">Cargo vans</a><a href="inventory?type=SUV">SUVs</a><a href="inventory?max=10000">Under $10K</a><a href="inventory?max=15000">Under $15K</a><a href="inventory?max=20000">Under $20K</a></div></div>
@@ -337,18 +333,21 @@ function card(v){
 fetch('inventory.json').then(r => r.json()).then(d => { if(Array.isArray(d)) d = {vehicles: d}; document.getElementById('hc').textContent = d.vehicles.length;
   inv.innerHTML = '';
   d.vehicles.slice().sort((a,b)=>b.stock-a.stock).slice(0, 8).forEach(v => inv.appendChild(card(v)));
-  const hp = document.getElementById('hp'); d.vehicles.slice().sort((a,b)=>b.stock-a.stock).filter(v=>v.photos).slice(0,4).forEach(v=>{ const a=document.createElement('a'); a.className='hp'; a.href='vehicle?stock='+v.stock; const im=document.createElement('img'); im.alt=''; im.src='images/'+v.stock+'-'+v.photos.split(',')[0]+'.jpg'; const sp=document.createElement('span'); sp.textContent=v.year+' '+tc(v.make)+' '+tc(v.model)+' '; const b=document.createElement('b'); b.textContent=money(v.price); sp.appendChild(b); a.appendChild(im); a.appendChild(sp); im.onerror=()=>a.remove(); hp.appendChild(a); });
   try {
     const list = d.vehicles.filter(v => v.photos).sort(() => Math.random() - .5);
-    const box = document.getElementById('hrot'), ims = box.querySelectorAll('img'), cap = box.querySelector('span');
+    const boxes = [document.getElementById('hrot'), document.getElementById('hrotd')].map(box => ({ box: box, ims: box.querySelectorAll('img'), cap: box.querySelector('span'), f: 0 }));
     if(list.length){
-      let i = 0, f = 0;
+      let i = 0;
       const src = v => 'images/' + v.stock + '-' + v.photos.split(',')[0] + '.jpg';
       const show = () => {
-        const v = list[i % list.length], im = ims[f], other = ims[1 - f];
-        im.onload = () => { box.hidden = false; im.classList.add('on'); other.classList.remove('on'); box.href = 'vehicle?stock=' + v.stock; cap.textContent = v.year + ' ' + tc(v.make) + ' ' + tc(v.model) + ' '; const b = document.createElement('b'); b.textContent = v.price ? money(v.price) : ''; cap.appendChild(b); f = 1 - f; };
-        im.onerror = () => { i++; if(i < list.length * 2) show(); };
-        im.src = src(v);
+        const v = list[i % list.length];
+        boxes.forEach(o => {
+          if(o.box.classList.contains('hrot-d') !== matchMedia('(min-width:901px)').matches) return;
+          const im = o.ims[o.f], other = o.ims[1 - o.f];
+          im.onload = () => { o.box.hidden = false; im.classList.add('on'); other.classList.remove('on'); o.box.href = 'vehicle?stock=' + v.stock; o.cap.textContent = v.year + ' ' + tc(v.make) + ' ' + tc(v.model) + ' '; const b = document.createElement('b'); b.textContent = v.price ? money(v.price) : ''; o.cap.appendChild(b); o.f = 1 - o.f; };
+          im.onerror = () => { i++; if(i < list.length * 2) show(); };
+          im.src = src(v);
+        });
       };
       show();
       if(!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) setInterval(() => { i++; show(); }, 4500);
