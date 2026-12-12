@@ -107,8 +107,8 @@ footer .wrap.fine{display:block;margin-top:22px;padding-top:16px;border-top:1px 
 <style>.logos{display:flex;align-items:center;gap:14px;min-width:0}.logos .logo{font-size:36px;line-height:1;white-space:nowrap}
 @media (max-width:1100px){.logos .logo{font-size:28px}}
 @media (min-width:681px) and (max-width:900px){header nav{gap:14px}header nav a{font-size:14px}header nav a.btn{white-space:nowrap;font-size:16px!important}.logos .logo{font-size:24px}.logos{gap:10px}}
-@media (max-width:680px){.logos{gap:8px}.logos .logo{font-size:19px;letter-spacing:.01em}}
-@media (max-width:359px){.logos{gap:6px}.logos .logo{font-size:14px}header .btn{font-size:14px!important;padding:8px 8px!important}}</style>
+@media (max-width:680px){.logos{gap:8px}.logos .logo{font-size:clamp(14px,calc((100vw - 197px)/8.8),23px);letter-spacing:.01em}}
+@media (max-width:359px){.logos{gap:6px}.logos .logo{font-size:14px}header .btn{font-size:14px!important;padding:8px 8px!important}}.advb{display:block;width:104px;height:auto;margin:0 0 14px}</style>
 </head>
 <body>
 
@@ -158,7 +158,7 @@ nav a:hover{color:var(--accent)}
 .page-h h1{font-size:clamp(40px,7vw,68px);font-weight:800}
 .page-h p{margin:8px 0 0;color:#c9ccd2;max-width:560px}
 </style>
-<div class="page-h"><div class="wrap"><h1 id="h1">Fleet Way inventory</h1><p>Every unit on both our lots, priced up front. Each listing shows which lot it is at. Call before you drive out so we have it pulled up.</p></div></div>
+<div class="page-h"><div class="wrap"><h1 id="h1">Fleet Way inventory</h1><p>Every unit, priced up front. Call before you drive out so we have it pulled up.</p></div></div>
 <section class="pad" style="padding-top:34px">
  <div class="wrap">
   <div class="tools">
@@ -181,7 +181,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
     <div><b>Fleet Way</b><br>9470 Ulmerton Rd<br>Largo, FL<br><a href="tel:+17275195955">727-519-5955</a></div>
     <div class="flinks"><a href="inventory">Inventory</a><a href="financing">Financing</a><a href="sell">Sell Your Truck</a><a href="about">About us</a><a href="contact">Contact and directions</a><a href="privacy">Privacy</a></div>
   </div>
-  <div class="wrap fine">&copy; <span id="yr"></span> Fleet Way. Prices and availability subject to change. Tax, tag, title and dealer fees are extra.</div>
+  <div class="wrap fine"><img class="advb" src="images/carfax-advantage.png" alt="CARFAX Advantage Dealer" width="130" height="96" loading="lazy">&copy; <span id="yr"></span> Fleet Way. Prices and availability subject to change. Tax, tag, title and dealer fees are extra.</div>
 </footer>
 
 <script>
@@ -196,7 +196,7 @@ function card(v){
   c.innerHTML = '<a class="ph" href="' + href + '">Photo coming soon</a><div class="b"><h3><a href="' + href + '" style="text-decoration:none"></a></h3><div class="meta"></div><div class="price"></div><a class="btn" href="' + href + '">View details</a></div>';
   if(pid){ const im = document.createElement('img'); im.alt = ''; im.src = 'images/' + v.stock + '-' + pid + '.jpg'; im.onload = () => { const p = c.querySelector('.ph'); p.textContent = ''; p.appendChild(im); }; }
   c.querySelector('h3 a').textContent = v.year + ' ' + tc(v.make) + ' ' + tc(v.model);
-  c.querySelector('.meta').textContent = (v.miles ? v.miles.toLocaleString('en-US') + ' miles' : '') + (v.config ? ' | ' + tc(v.config) : '') + ' | Stock #' + v.stock + (v.loc && String(v.loc).toLowerCase().indexOf('ulmerton') < 0 ? ' | At Autos By Tom' : '');
+  c.querySelector('.meta').textContent = (v.miles ? v.miles.toLocaleString('en-US') + ' miles' : '') + (v.config ? ' | ' + tc(v.config) : '') + ' | Stock #' + v.stock;
   c.querySelector('.price').textContent = v.price ? money(v.price) : 'Call for price';
   return c;
 }

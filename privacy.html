@@ -107,8 +107,8 @@ footer .wrap.fine{display:block;margin-top:22px;padding-top:16px;border-top:1px 
 <style>.logos{display:flex;align-items:center;gap:14px;min-width:0}.logos .logo{font-size:36px;line-height:1;white-space:nowrap}
 @media (max-width:1100px){.logos .logo{font-size:28px}}
 @media (min-width:681px) and (max-width:900px){header nav{gap:14px}header nav a{font-size:14px}header nav a.btn{white-space:nowrap;font-size:16px!important}.logos .logo{font-size:24px}.logos{gap:10px}}
-@media (max-width:680px){.logos{gap:8px}.logos .logo{font-size:19px;letter-spacing:.01em}}
-@media (max-width:359px){.logos{gap:6px}.logos .logo{font-size:14px}header .btn{font-size:14px!important;padding:8px 8px!important}}</style>
+@media (max-width:680px){.logos{gap:8px}.logos .logo{font-size:clamp(14px,calc((100vw - 197px)/8.8),23px);letter-spacing:.01em}}
+@media (max-width:359px){.logos{gap:6px}.logos .logo{font-size:14px}header .btn{font-size:14px!important;padding:8px 8px!important}}.advb{display:block;width:104px;height:auto;margin:0 0 14px}</style>
 </head>
 <body>
 
@@ -193,7 +193,7 @@ nav a:hover{color:var(--accent)}
     <div><b>Fleet Way</b><br>9470 Ulmerton Rd<br>Largo, FL<br><a href="tel:+17275195955">727-519-5955</a></div>
     <div class="flinks"><a href="inventory">Inventory</a><a href="financing">Financing</a><a href="sell">Sell Your Truck</a><a href="about">About us</a><a href="contact">Contact and directions</a><a href="privacy">Privacy</a></div>
   </div>
-  <div class="wrap fine">&copy; <span id="yr"></span> Fleet Way. Prices and availability subject to change. Tax, tag, title and dealer fees are extra.</div>
+  <div class="wrap fine"><img class="advb" src="images/carfax-advantage.png" alt="CARFAX Advantage Dealer" width="130" height="96" loading="lazy">&copy; <span id="yr"></span> Fleet Way. Prices and availability subject to change. Tax, tag, title and dealer fees are extra.</div>
 </footer>
 <script>
 const SMS='+17275195955';
