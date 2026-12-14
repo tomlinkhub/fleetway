@@ -1,18 +1,18 @@
-name: Update sitemap
+name: Update sitemap and truck pages
 on:
   push:
-    paths: ['inventory.json']
+    paths: ['inventory.json', 'descriptions.json']
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  sitemap:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 make_sitemap.py
+      - run: python3 make_sitemap.py && python3 make_pages.py
       - run: |
           git config user.name "sitemap-bot"
           git config user.email "sitemap-bot@users.noreply.github.com"
-          git add sitemap.xml
-          git diff --cached --quiet || (git commit -m "Update sitemap" && git push)
+          git add -A sitemap.xml trucks
+          git diff --cached --quiet || (git commit -m "Update sitemap and truck pages" && git push)

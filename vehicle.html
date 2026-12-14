@@ -315,12 +315,13 @@ const PHONE = "727-519-5955", SMS = "+17275195955";
 function tc(s){return String(s||'').split(' ').map(function(w){if(/[0-9]/.test(w)||['SUV','NV','RAM','GMC','PTO','AWD','FWD','RWD','4WD','VIN'].indexOf(w)>-1)return w;return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()}).join(' ')}
 function money(n){return '$' + Number(n).toLocaleString('en-US')}
 function ph(v,i){return 'images/' + v.stock + '-' + v.photos.split(',')[i] + '.jpg'}
+function fwUrl(v){return 'trucks/' + v.stock + '-' + (v.year + ' ' + v.make + ' ' + v.model + ' ' + (v.trim || '')).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 function pics(v){return v.photos ? v.photos.split(',').filter(Boolean) : []}
 const root = document.getElementById('v');
 function row(k, val){ return val ? '<dt>' + k + '</dt><dd></dd>' : '' }
 fetch('inventory.json').then(r => r.json()).then(all => {
   if(!Array.isArray(all)) all = all.vehicles;
-  const id = new URLSearchParams(location.search).get('stock');
+  const id = new URLSearchParams(location.search).get('stock') || document.documentElement.dataset.stock;
   const v = all.find(x => String(x.stock) === String(id));
   if(!v){ root.innerHTML = '<div class="empty" style="margin:30px 0"><strong>That one is gone or moved</strong>Call or text ' + PHONE + ' and tell us what you need. <br><br><a class="btn" href="inventory">See what is on the lot</a></div>'; return; }
   const name = v.year + ' ' + tc(v.make) + ' ' + tc(v.model) + (v.trim ? ' ' + tc(v.trim) : '');
@@ -356,7 +357,7 @@ fetch('inventory.json').then(r => r.json()).then(all => {
   root.querySelector('.sub').textContent = [tc(v.config), v.color ? tc(v.color) : ''].filter(Boolean).join(' | ') + (v.config || v.color ? ' | ' : '') + 'Stock #' + v.stock;
   root.querySelector('.price').textContent = (v.price && !v.soon) ? money(v.price) : 'Call for price';
   if(!v.soon) window.__fwStock = String(v.stock);
-  try { var cn = document.getElementById('cn'); if (cn) cn.href = 'https://fleetwaytampabay.com/vehicle?stock=' + encodeURIComponent(v.stock); } catch (x) {}
+  try { var cn = document.getElementById('cn'); if (cn && !document.documentElement.dataset.stock) cn.href = 'https://fleetwaytampabay.com/' + fwUrl(v); } catch (x) {}
   try {
     if (window.fbq && !window.__fwVC && !v.soon) {
       window.__fwVC = 1;
@@ -436,12 +437,12 @@ fetch('inventory.json').then(r => r.json()).then(all => {
   }
   // structured data
   const ld = { '@context': 'https://schema.org', '@type': 'Vehicle', name: name, vehicleIdentificationNumber: v.vin || undefined, mileageFromOdometer: v.miles ? { '@type': 'QuantitativeValue', value: v.miles, unitCode: 'SMI' } : undefined, modelDate: String(v.year), brand: tc(v.make), offers: v.price ? { '@type': 'Offer', price: v.price, priceCurrency: 'USD', availability: 'https://schema.org/InStock' } : undefined };
-  const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+  if(!document.getElementById('ld-static')){ const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s); }
   // more from the lot
   const others = all.filter(x => x.stock !== v.stock && x.type === v.type && pics(x).length).sort((a, b) => Math.abs((a.price || 0) - (v.price || 0)) - Math.abs((b.price || 0) - (v.price || 0))).slice(0, 4);
   if(others.length){
     const m = document.getElementById('more'); m.innerHTML = '<h2>More ' + tc(v.type) + 's on the lot</h2><div class="grid" id="mg"></div>';
-    others.forEach(o => { const a = document.createElement('a'); a.href = 'vehicle?stock=' + o.stock; a.className = 'card'; a.style.textDecoration = 'none';
+    others.forEach(o => { const a = document.createElement('a'); a.href = fwUrl(o); a.className = 'card'; a.style.textDecoration = 'none';
       const p = pics(o)[0]; a.innerHTML = '<div class="ph">Photo coming soon</div><div class="b"><h3></h3><div class="price"></div></div>';
       if(p){ const im = document.createElement('img'); im.alt = ''; im.src = ph(o, 0); im.onload = () => { a.querySelector('.ph').textContent = ''; a.querySelector('.ph').appendChild(im); }; }
       a.querySelector('h3').textContent = o.year + ' ' + tc(o.make) + ' ' + tc(o.model); a.querySelector('.price').textContent = money(o.price); document.getElementById('mg').appendChild(a); });

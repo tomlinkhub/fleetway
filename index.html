@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="facebook-domain-verification" content="doj7sxh5xkrulm0uvxb0me6rofqg1e" />
-<title>Fleet Way | Work Trucks and Vans in Largo, FL</title>
-<meta name="description" content="Fleet Way sells used work trucks, cargo vans and utility vehicles in Largo, FL. Straight prices, real inventory, financing options.">
+<title>Used Work Trucks and Vans for Sale in Largo, FL | Fleet Way</title>
+<meta name="description" content="Used work trucks, cargo vans, box trucks and utility vehicles in Largo, FL. Fair prices, no games. Same team as Autos By Tom. Call or text 727-519-5955.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -92,7 +92,7 @@ footer .wrap.fine{display:block;margin-top:22px;padding-top:16px;border-top:1px 
 @media (min-width:681px) and (max-width:900px){header nav{gap:14px}header nav a{font-size:14px}header nav a.btn{white-space:nowrap;font-size:16px!important}.logos .logo{font-size:24px}.logos{gap:10px}}
 @media (max-width:680px){.logos{gap:8px}.logos .logo{font-size:clamp(14px,calc((100vw - 197px)/8.8),23px);letter-spacing:.01em}}
 @media (max-width:359px){.logos{gap:6px}.logos .logo{font-size:14px}header .btn{font-size:14px!important;padding:8px 8px!important}}.fwmark-a{display:none}@media (min-width:1000px){.fwmark-a{display:flex}.fwmark{display:block;height:46px;width:auto;margin-right:14px}.logos{align-items:center}}.fwfoot{display:block;width:230px;max-width:70%;height:auto;margin:0 0 16px}.advb{display:block;width:104px;height:auto;margin:0 0 14px}</style>
-<link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png"></head>
+<link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Fleet Way"><meta property="og:title" content="Used Work Trucks and Vans for Sale in Largo, FL | Fleet Way"><meta property="og:description" content="Used work trucks, cargo vans, box trucks and utility vehicles in Largo, FL. Fair prices, no games. Same team as Autos By Tom. Call or text 727-519-5955."><meta property="og:url" content="https://fleetwaytampabay.com/"><meta property="og:image" content="https://fleetwaytampabay.com/images/og-share.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoDealer", "name": "Fleet Way", "alternateName": "Autos By Tom", "url": "https://fleetwaytampabay.com/", "logo": "https://fleetwaytampabay.com/images/fw-logo.png", "image": "https://fleetwaytampabay.com/images/og-share.jpg", "telephone": "+1-727-519-5955", "priceRange": "$$", "areaServed": "Tampa Bay, FL", "address": {"@type": "PostalAddress", "streetAddress": "10998 Seminole Blvd", "addressLocality": "Largo", "addressRegion": "FL", "postalCode": "33778", "addressCountry": "US"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00"}]}</script></head>
 <body>
 
 <style>
@@ -318,10 +318,11 @@ const PHONE_TEXT = "727-519-5955";
 const inv = document.getElementById('inv'), chips = document.getElementById('chips');
 function tc(s){return String(s||'').split(' ').map(function(w){if(/[0-9]/.test(w)||['SUV','NV','RAM','GMC','PTO'].indexOf(w)>-1||/^[0-9]+FT$/.test(w))return w;return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()}).join(' ')}
 function money(n){return '$' + Number(n).toLocaleString('en-US')}
+function fwUrl(v){return 'trucks/' + v.stock + '-' + (v.year + ' ' + v.make + ' ' + v.model + ' ' + (v.trim || '')).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 function card(v){
   const c = document.createElement('div'); c.className = 'card';
   const pid = v.photos ? v.photos.split(',')[0] : '';
-  const href = 'vehicle?stock=' + v.stock;
+  const href = fwUrl(v);
   c.innerHTML = '<a class="ph" href="' + href + '">Photo coming soon</a><div class="b"><h3><a href="' + href + '" style="text-decoration:none"></a></h3><div class="meta"></div><div class="price"></div><a class="btn" href="' + href + '">View details</a></div>';
   if(pid){ const im = document.createElement('img'); im.alt = ''; im.src = 'images/' + v.stock + '-' + pid + '.jpg'; im.onload = () => { const p = c.querySelector('.ph'); p.textContent = ''; p.appendChild(im); }; }
   c.querySelector('h3 a').textContent = v.year + ' ' + tc(v.make) + ' ' + tc(v.model);
@@ -343,7 +344,7 @@ fetch('inventory.json').then(r => r.json()).then(d => { if(Array.isArray(d)) d =
         boxes.forEach(o => {
           if(o.box.classList.contains('hrot-d') !== matchMedia('(min-width:901px)').matches) return;
           const im = o.ims[o.f], other = o.ims[1 - o.f];
-          im.onload = () => { o.box.hidden = false; im.classList.add('on'); other.classList.remove('on'); o.box.href = 'vehicle?stock=' + v.stock; o.cap.textContent = v.year + ' ' + tc(v.make) + ' ' + tc(v.model) + ' '; const b = document.createElement('b'); b.textContent = v.price ? money(v.price) : ''; o.cap.appendChild(b); o.f = 1 - o.f; };
+          im.onload = () => { o.box.hidden = false; im.classList.add('on'); other.classList.remove('on'); o.box.href = fwUrl(v); o.cap.textContent = v.year + ' ' + tc(v.make) + ' ' + tc(v.model) + ' '; const b = document.createElement('b'); b.textContent = v.price ? money(v.price) : ''; o.cap.appendChild(b); o.f = 1 - o.f; };
           im.onerror = () => { i++; if(i < list.length * 2) show(); };
           im.src = src(v);
         });
