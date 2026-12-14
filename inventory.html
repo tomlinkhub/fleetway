@@ -24,7 +24,7 @@ section.pad{padding:68px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
 .card .ph{display:flex;text-decoration:none;aspect-ratio:4/3;background:#2b323d;display:flex;align-items:center;justify-content:center;color:#8d96a4;font-family:'Barlow Condensed',sans-serif;font-size:22px;text-transform:uppercase;overflow:hidden}
-.card .ph img{width:100%;height:100%;object-fit:cover}.card .ph{position:relative}.soontag{position:absolute;top:10px;left:10px;background:var(--accent);color:#14181f;font-weight:800;font-size:15px;letter-spacing:.04em;padding:4px 10px;border-radius:3px}
+.cfbd{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;pointer-events:none}.cfbd span{display:flex;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 5px;box-shadow:0 1px 4px rgba(0,0,0,.25)}.card .ph .cfbd img{display:block;height:46px;width:auto;object-fit:contain}.card .ph img{width:100%;height:100%;object-fit:cover}.card .ph{position:relative}.soontag{position:absolute;top:10px;left:10px;background:var(--accent);color:#14181f;font-weight:800;font-size:15px;letter-spacing:.04em;padding:4px 10px;border-radius:3px}
 .card .b{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-size:25px;font-weight:700}
 .card .meta{color:var(--muted);font-size:15px}
@@ -190,13 +190,15 @@ function tc(s){return String(s||'').split(' ').map(function(w){if(/[0-9]/.test(w
 function money(n){return '$' + Number(n).toLocaleString('en-US')}
 let all = [];
 function fwUrl(v){return 'trucks/' + v.stock + '-' + (v.year + ' ' + v.make + ' ' + v.model + ' ' + (v.trim || '')).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function cfBadges(p,v){ if(!v.vin || String(v.vin).length !== 17 || v.soon) return; var bm = {'1-Owner':['images/carfax-1owner.png','CARFAX 1-Owner'],'Great Value':['images/carfax-greatvalue.png','CARFAX Great Value'],'Well Maintained':['images/carfax-wellmaintained.png','CARFAX Well Maintained']}; var names = String(v.badges || '').split(',').map(function(x){return x.trim()}).filter(function(x){return bm[x]}); if(!names.length) return; var d = document.createElement('div'); d.className = 'cfbd'; names.forEach(function(n){ var sp = document.createElement('span'), im = document.createElement('img'); im.src = bm[n][0]; im.alt = bm[n][1]; sp.appendChild(im); d.appendChild(sp); }); p.appendChild(d); }
 function card(v){
   const c = document.createElement('div'); c.className = 'card';
   const pid = v.photos ? v.photos.split(',')[0] : '';
   const href = fwUrl(v);
   c.innerHTML = '<a class="ph" href="' + href + '">Photo coming soon</a><div class="b"><h3><a href="' + href + '" style="text-decoration:none"></a></h3><div class="meta"></div><div class="price"></div><a class="btn" href="' + href + '">View details</a></div>';
-  if(pid){ const im = document.createElement('img'); im.alt = ''; im.src = 'images/' + v.stock + '-' + pid + '.jpg'; im.onload = () => { const p = c.querySelector('.ph'); p.textContent = ''; p.appendChild(im); if(v.soon){ const t = document.createElement('span'); t.className = 'soontag'; t.textContent = 'Coming soon'; p.appendChild(t); } }; }
+  if(pid){ const im = document.createElement('img'); im.alt = ''; im.src = 'images/' + v.stock + '-' + pid + '.jpg'; im.onload = () => { const p = c.querySelector('.ph'); p.textContent = ''; p.appendChild(im); if(v.soon){ const t = document.createElement('span'); t.className = 'soontag'; t.textContent = 'Coming soon'; p.appendChild(t); } cfBadges(p, v); }; }
   if(v.soon){ const t = document.createElement('span'); t.className = 'soontag'; t.textContent = 'Coming soon'; c.querySelector('.ph').appendChild(t); }
+  if(!pid) cfBadges(c.querySelector('.ph'), v);
   c.querySelector('h3 a').textContent = v.year + ' ' + tc(v.make) + ' ' + tc(v.model);
   c.querySelector('.meta').textContent = (v.miles ? v.miles.toLocaleString('en-US') + ' miles' : '') + (v.config ? ' | ' + tc(v.config) : '') + ' | Stock #' + v.stock;
   c.querySelector('.price').textContent = (v.price && !v.soon) ? money(v.price) : 'Call for price';
