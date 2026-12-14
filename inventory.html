@@ -24,7 +24,7 @@ section.pad{padding:68px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
 .card .ph{display:flex;text-decoration:none;aspect-ratio:4/3;background:#2b323d;display:flex;align-items:center;justify-content:center;color:#8d96a4;font-family:'Barlow Condensed',sans-serif;font-size:22px;text-transform:uppercase;overflow:hidden}
-.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ph img{width:100%;height:100%;object-fit:cover}.card .ph{position:relative}.soontag{position:absolute;top:10px;left:10px;background:var(--accent);color:#14181f;font-weight:800;font-size:15px;letter-spacing:.04em;padding:4px 10px;border-radius:3px}
 .card .b{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-size:25px;font-weight:700}
 .card .meta{color:var(--muted);font-size:15px}
@@ -194,18 +194,19 @@ function card(v){
   const pid = v.photos ? v.photos.split(',')[0] : '';
   const href = 'vehicle?stock=' + v.stock;
   c.innerHTML = '<a class="ph" href="' + href + '">Photo coming soon</a><div class="b"><h3><a href="' + href + '" style="text-decoration:none"></a></h3><div class="meta"></div><div class="price"></div><a class="btn" href="' + href + '">View details</a></div>';
-  if(pid){ const im = document.createElement('img'); im.alt = ''; im.src = 'images/' + v.stock + '-' + pid + '.jpg'; im.onload = () => { const p = c.querySelector('.ph'); p.textContent = ''; p.appendChild(im); }; }
+  if(pid){ const im = document.createElement('img'); im.alt = ''; im.src = 'images/' + v.stock + '-' + pid + '.jpg'; im.onload = () => { const p = c.querySelector('.ph'); p.textContent = ''; p.appendChild(im); if(v.soon){ const t = document.createElement('span'); t.className = 'soontag'; t.textContent = 'Coming soon'; p.appendChild(t); } }; }
+  if(v.soon){ const t = document.createElement('span'); t.className = 'soontag'; t.textContent = 'Coming soon'; c.querySelector('.ph').appendChild(t); }
   c.querySelector('h3 a').textContent = v.year + ' ' + tc(v.make) + ' ' + tc(v.model);
   c.querySelector('.meta').textContent = (v.miles ? v.miles.toLocaleString('en-US') + ' miles' : '') + (v.config ? ' | ' + tc(v.config) : '') + ' | Stock #' + v.stock;
-  c.querySelector('.price').textContent = v.price ? money(v.price) : 'Call for price';
+  c.querySelector('.price').textContent = (v.price && !v.soon) ? money(v.price) : 'Call for price';
   return c;
 }
 var __fwT, __fwLast = '';
 function fwSearch(ids){ clearTimeout(__fwT); if(!ids.length) return; __fwT = setTimeout(function(){ try { var k = ids.join(','); if(window.fbq && k !== __fwLast){ __fwLast = k; fbq('track', 'Search', { content_ids: ids, content_type: 'vehicle', postal_code: '33778' }); } } catch(x){} }, 900); }
 function draw(){
   const q = document.getElementById('q').value.toLowerCase(), ty = document.getElementById('ty').value, so = document.getElementById('so').value;
-  const mx = document.getElementById('mx').value; let l = all.filter(v => (!ty || v.type === ty) && (!mx || v.price <= Number(mx)) && (!q || (v.year + ' ' + tc(v.make) + ' ' + tc(v.model) + ' ' + v.config + ' ' + v.stock).toLowerCase().includes(q)));
-  const k = {'s-':(a,b)=>b.stock-a.stock,'p-':(a,b)=>b.price-a.price,'p':(a,b)=>a.price-b.price,'m':(a,b)=>a.miles-b.miles,'y':(a,b)=>b.year-a.year}[so];
+  const mx = document.getElementById('mx').value; let l = all.filter(v => (!ty || v.type === ty) && (!mx || (!v.soon && v.price <= Number(mx))) && (!q || (v.year + ' ' + tc(v.make) + ' ' + tc(v.model) + ' ' + v.config + ' ' + v.stock).toLowerCase().includes(q)));
+  const k = {'s-':(a,b)=>b.stock-a.stock,'p-':(a,b)=>b.price-a.price,'p':(a,b)=>(a.soon?1e9:a.price)-(b.soon?1e9:b.price),'m':(a,b)=>a.miles-b.miles,'y':(a,b)=>b.year-a.year}[so];
   const LB = {TRUCK:'Work trucks', VAN:'Cargo and work vans', SUV:'SUVs', SEDAN:'Cars'}; document.getElementById('h1').textContent = (ty ? (LB[ty] || tc(ty)) : 'Fleet Way inventory') + (mx ? ' under ' + money(mx) : '');
   l.sort(k); inv.innerHTML = '';
   document.getElementById('ct').textContent = l.length + ' of ' + all.length + ' units';

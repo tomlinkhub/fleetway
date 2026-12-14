@@ -329,7 +329,7 @@ function card(v){
   c.querySelector('.price').textContent = v.price ? money(v.price) : 'Call for price';
   return c;
 }
-fetch('inventory.json').then(r => r.json()).then(d => { if(Array.isArray(d)) d = {vehicles: d}; document.getElementById('hc').textContent = d.vehicles.length;
+fetch('inventory.json').then(r => r.json()).then(d => { if(Array.isArray(d)) d = {vehicles: d}; d.vehicles = d.vehicles.filter(v => !v.soon); document.getElementById('hc').textContent = d.vehicles.length;
   inv.innerHTML = '';
   d.vehicles.slice().sort((a,b)=>b.stock-a.stock).slice(0, 8).forEach(v => inv.appendChild(card(v)));
   try {

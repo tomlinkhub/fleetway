@@ -202,7 +202,7 @@ html,body{overflow-x:hidden}
 .cta .btn.alt{background:var(--steel);color:#f1efe9}
 @media (prefers-color-scheme:dark){.cta .btn.alt{background:#2c343f}}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.badge{border:1px solid var(--line);background:var(--card);padding:4px 10px;border-radius:99px;font-size:14px;font-weight:600}
+.badge.soon{background:var(--accent);color:#14181f;border-color:var(--accent);font-weight:800}.badge{border:1px solid var(--line);background:var(--card);padding:4px 10px;border-radius:99px;font-size:14px;font-weight:600}
 .cfx{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:30px;padding:0 12px 0 8px;background:#fff;border:1px solid var(--line);border-radius:999px;color:#111;text-decoration:none;font-weight:700;font-size:13px;line-height:1;white-space:nowrap}
 .cfx:hover{box-shadow:0 0 0 2px var(--accent,#f2a900)}
 .cfx img{display:block;flex:none;height:16px;width:auto}
@@ -324,9 +324,9 @@ fetch('inventory.json').then(r => r.json()).then(all => {
   const v = all.find(x => String(x.stock) === String(id));
   if(!v){ root.innerHTML = '<div class="empty" style="margin:30px 0"><strong>That one is gone or moved</strong>Call or text ' + PHONE + ' and tell us what you need. <br><br><a class="btn" href="inventory">See what is on the lot</a></div>'; return; }
   const name = v.year + ' ' + tc(v.make) + ' ' + tc(v.model) + (v.trim ? ' ' + tc(v.trim) : '');
-  document.title = name + ' | Fleet Way, Largo FL';
+  document.title = name + (v.soon ? ' (Coming Soon)' : '') + ' | Fleet Way, Largo FL';
   const ids = pics(v);
-  const msg = 'Hi, I am interested in the ' + name + ' (stock #' + v.stock + '). Is it still available?';
+  const msg = v.soon ? 'Hi, I saw the ' + name + ' (stock #' + v.stock + ') coming soon on your website. When will it be ready to see?' : 'Hi, I am interested in the ' + name + ' (stock #' + v.stock + '). Is it still available?';
   const specs = [
     ['Year', v.year], ['Make', tc(v.make)], ['Model', tc(v.model)], ['Trim', tc(v.trim)], ['Type', tc(v.type)], ['Body / Config', tc(v.config)],
     ['Mileage', v.miles ? v.miles.toLocaleString('en-US') + ' miles' : ''], ['Engine', v.engine], ['Cylinders', v.cyl || ''],
@@ -350,15 +350,15 @@ fetch('inventory.json').then(r => r.json()).then(all => {
   if(!quick.length){ qs.style.display = 'none'; } else quick.forEach(q => { const b = document.createElement('div'); b.className = 'qspec'; b.innerHTML = '<div class="qk"></div><div class="qv"></div>'; b.querySelector('.qk').textContent = q[0]; b.querySelector('.qv').textContent = q[1]; qs.appendChild(b); });
   const sem = String(v.loc || '').toLowerCase().indexOf('ulmerton') < 0 && v.loc;
   const addr = '10998 Seminole Blvd, Largo, FL';
-  document.getElementById('where').textContent = 'Call or text first so we can set a time and have it pulled up and ready for you.';
+  document.getElementById('where').textContent = v.soon ? 'This one is not on the lot just yet. It should be ready to sell within about a week. Call or text and we will let you know the day it is ready.' : 'Call or text first so we can set a time and have it pulled up and ready for you.';
   document.getElementById('dir').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
   root.querySelector('h1').textContent = name;
   root.querySelector('.sub').textContent = [tc(v.config), v.color ? tc(v.color) : ''].filter(Boolean).join(' | ') + (v.config || v.color ? ' | ' : '') + 'Stock #' + v.stock;
-  root.querySelector('.price').textContent = v.price ? money(v.price) : 'Call for price';
-  window.__fwStock = String(v.stock);
+  root.querySelector('.price').textContent = (v.price && !v.soon) ? money(v.price) : 'Call for price';
+  if(!v.soon) window.__fwStock = String(v.stock);
   try { var cn = document.getElementById('cn'); if (cn) cn.href = 'https://fleetwaytampabay.com/vehicle?stock=' + encodeURIComponent(v.stock); } catch (x) {}
   try {
-    if (window.fbq && !window.__fwVC) {
+    if (window.fbq && !window.__fwVC && !v.soon) {
       window.__fwVC = 1;
       const up = s => String(s || '').trim().toUpperCase();
       const FUEL = { DIESEL: 'DIESEL', GASOLINE: 'GASOLINE', 'FLEX-FUEL': 'FLEX', FLEX: 'FLEX' };
@@ -379,6 +379,7 @@ fetch('inventory.json').then(r => r.json()).then(all => {
   } catch (x) {}
   root.querySelector('.miles').textContent = v.miles ? v.miles.toLocaleString('en-US') + ' miles' : '';
   const bd = document.getElementById('bd');
+  if(v.soon){ const s = document.createElement('span'); s.className = 'badge soon'; s.textContent = 'Coming soon'; bd.appendChild(s); }
   [v.clean ? 'Clean title' : '', v.cond ? v.cond + ' condition' : '', tc(v.type)].filter(Boolean).forEach(t => { const s = document.createElement('span'); s.className = 'badge'; s.textContent = t; bd.appendChild(s); });
   if(v.vin && String(v.vin).length === 17){ const cx = document.createElement('a'); cx.className = 'cfx'; cx.href = 'https://www.carfax.com/VehicleHistory/p/Report.cfx?partner=DVW_1&vin=' + encodeURIComponent(v.vin); cx.target = '_blank'; cx.rel = 'noopener nofollow'; cx.setAttribute('aria-label', 'View the free CARFAX report for this vehicle'); cx.innerHTML = '<img src="images/carfax-logo.png" alt="CARFAX"><span>Free report</span>'; cx.querySelector('img').onerror = function(){ this.remove(); }; bd.appendChild(cx); }
   document.getElementById('call').href = 'tel:+1' + PHONE.replace(/[^0-9]/g, '');
