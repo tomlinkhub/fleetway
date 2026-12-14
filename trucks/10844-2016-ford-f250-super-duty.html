@@ -206,9 +206,9 @@ html,body{overflow-x:hidden}
 .cfx{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:30px;padding:0 12px 0 8px;background:#fff;border:1px solid var(--line);border-radius:999px;color:#111;text-decoration:none;font-weight:700;font-size:13px;line-height:1;white-space:nowrap}
 .cfx:hover{box-shadow:0 0 0 2px var(--accent,#f2a900)}
 .cfx img{display:block;flex:none;height:16px;width:auto}
-.cfb{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
-.cfb a{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px}
-.cfb img{display:block;height:84px;width:auto;max-width:100%}
+.card .ph{position:relative}.card .ph .cfo{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.gal .main .cfo{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:none;pointer-events:none}
+.gal .main .cfl{position:absolute;left:0;right:0;bottom:0;height:38%}
 .desc{background:var(--card);border:1px solid var(--line);border-radius:6px;margin-top:14px}
 .desc h2{font-size:26px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .desc .dbody{padding:4px 16px 16px;max-width:800px}
@@ -336,7 +336,7 @@ fetch('inventory.json').then(r => r.json()).then(all => {
   ].filter(s => s[1]);
   root.innerHTML =
     '<section class="v-head"><div class="v-head-left"><h1></h1><div class="sub"></div><div class="badges" id="bd"></div></div><div class="v-head-right"><div class="price"></div><div class="miles"></div></div></section>' +
-    '<section class="v-stage"><div class="v-media"><div class="gal"><div class="main" id="main"></div><div class="thumbs" id="th"></div></div><div class="qspecs" id="qspecs"></div><div class="cfb" id="cfb" hidden></div></div>' +
+    '<section class="v-stage"><div class="v-media"><div class="gal"><div class="main" id="main"></div><div class="thumbs" id="th"></div></div><div class="qspecs" id="qspecs"></div></div>' +
     '<aside class="v-side"><div class="action-card"><h2>Interested in this one?</h2><p class="fin">Financing available, including self-employed and business buyers.</p>' +
     '<div class="cta"><a class="btn full" id="call">Call ' + PHONE + '</a><a class="btn alt" id="txt">Text us</a><a class="btn apply" href="financing#apply">Apply online</a><a class="btn alt" target="_blank" rel="noopener" id="dir">Directions</a><button class="btn alt" id="share" type="button">Copy link</button></div>' +
     '<p class="note where" id="where"></p></div></aside></section>' +
@@ -411,7 +411,6 @@ fetch('inventory.json').then(r => r.json()).then(all => {
     flush();
     if(body.children.length) box.hidden = false;
   }).catch(() => {});
-  { const bm = {'1-Owner':['images/carfax-1owner.png','CARFAX 1-Owner'],'Well Maintained':['images/carfax-wellmaintained.png','CARFAX Well Maintained'],'Great Value':['images/carfax-greatvalue.png','CARFAX Great Value']}; const names = String(v.badges || '').split(',').map(s => s.trim()).filter(s => bm[s]); const cb = document.getElementById('cfb'); if(cb && names.length && v.vin && String(v.vin).length === 17){ names.forEach(n => { const a = document.createElement('a'); a.href = 'https://www.carfax.com/VehicleHistory/p/Report.cfx?partner=DVW_1&vin=' + encodeURIComponent(v.vin); a.target = '_blank'; a.rel = 'noopener nofollow'; a.setAttribute('aria-label', bm[n][1] + ' - view the report'); const im = document.createElement('img'); im.src = bm[n][0]; im.alt = bm[n][1]; a.appendChild(im); cb.appendChild(a); }); cb.hidden = false; } }
   // features (own file, curated list)
   fetch('features.json').then(r => r.ok ? r.json() : {}).then(m => {
     const b = m && m[String(v.stock)]; if(!b) return;
@@ -424,12 +423,13 @@ fetch('inventory.json').then(r => r.json()).then(all => {
     box.hidden = false;
   }).catch(() => {});
   // gallery
+  function cfoSrc(v){ if(!v.vin || String(v.vin).length !== 17 || v.soon) return ''; var b = ',' + String(v.badges || '').split(',').map(function(x){return x.trim()}).join(',') + ','; return 'images/cfo-' + (b.indexOf(',1-Owner,') > -1 ? '1owner' : b.indexOf(',Great Value,') > -1 ? 'greatvalue' : b.indexOf(',Well Maintained,') > -1 ? 'wellmaintained' : 'generic') + '.png'; }
   const main = document.getElementById('main'), th = document.getElementById('th'); let cur = 0;
-  function show(i){ cur = (i + ids.length) % ids.length; main.querySelector('img').src = ph(v, cur); [...th.children].forEach((t, j) => t.classList.toggle('on', j === cur)); }
+  function show(i){ cur = (i + ids.length) % ids.length; main.querySelector('img:not(.cfo)').src = ph(v, cur); [...th.children].forEach((t, j) => t.classList.toggle('on', j === cur)); }
   if(!ids.length){ main.textContent = 'Photos coming soon'; }
   else {
-    main.innerHTML = '<img alt="' + name.replace(/"/g, '') + '" src="' + ph(v, 0) + '"><button class="nav l" aria-label="Previous photo">&#8249;</button><button class="nav r" aria-label="Next photo">&#8250;</button>';
-    main.querySelector('img').onerror = function(){ main.textContent = 'Photos coming soon'; th.innerHTML = ''; };
+    main.innerHTML = '<img alt="' + name.replace(/"/g, '') + '" src="' + ph(v, 0) + '">' + (cfoSrc(v) ? '<img class="cfo" alt="" src="' + cfoSrc(v) + '"><a class="cfl" href="https://www.carfax.com/VehicleHistory/p/Report.cfx?partner=DVW_1&vin=' + encodeURIComponent(v.vin) + '" target="_blank" rel="noopener nofollow" aria-label="View the free CARFAX report for this vehicle"></a>' : '') + '<button class="nav l" aria-label="Previous photo">&#8249;</button><button class="nav r" aria-label="Next photo">&#8250;</button>';
+    main.querySelector('img:not(.cfo)').onerror = function(){ main.textContent = 'Photos coming soon'; th.innerHTML = ''; };
     ids.forEach((x, i) => { const t = document.createElement('img'); t.alt = ''; t.loading = 'lazy'; t.src = ph(v, i); t.onerror = () => t.remove(); t.onclick = () => show(i); th.appendChild(t); });
     th.firstChild && th.firstChild.classList.add('on');
     main.querySelector('.l').onclick = () => show(cur - 1); main.querySelector('.r').onclick = () => show(cur + 1);
@@ -444,7 +444,7 @@ fetch('inventory.json').then(r => r.json()).then(all => {
     const m = document.getElementById('more'); m.innerHTML = '<h2>More ' + tc(v.type) + 's on the lot</h2><div class="grid" id="mg"></div>';
     others.forEach(o => { const a = document.createElement('a'); a.href = fwUrl(o); a.className = 'card'; a.style.textDecoration = 'none';
       const p = pics(o)[0]; a.innerHTML = '<div class="ph">Photo coming soon</div><div class="b"><h3></h3><div class="price"></div></div>';
-      if(p){ const im = document.createElement('img'); im.alt = ''; im.src = ph(o, 0); im.onload = () => { a.querySelector('.ph').textContent = ''; a.querySelector('.ph').appendChild(im); }; }
+      if(p){ const im = document.createElement('img'); im.alt = ''; im.src = ph(o, 0); im.onload = () => { a.querySelector('.ph').textContent = ''; a.querySelector('.ph').appendChild(im); var s = cfoSrc(o); if(s){ var ov = document.createElement('img'); ov.className = 'cfo'; ov.alt = ''; ov.src = s; a.querySelector('.ph').appendChild(ov); } }; }
       a.querySelector('h3').textContent = o.year + ' ' + tc(o.make) + ' ' + tc(o.model); a.querySelector('.price').textContent = money(o.price); document.getElementById('mg').appendChild(a); });
   }
 }).catch(() => { root.innerHTML = '<div class="empty" style="margin:30px 0"><strong>Loading slow</strong>Call or text ' + PHONE + ' and we will help you out.</div>'; });
