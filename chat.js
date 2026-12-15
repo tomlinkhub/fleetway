@@ -110,9 +110,10 @@ function send(text){
     if (!t || t === 'Accepted') throw new Error('empty');
     var lead = /\n?#L$/.test(t); if (lead) { t = t.replace(/\n?#L$/, '').trim(); st.leadSent = true; try { if (window.gtag) gtag('event', 'generate_lead', { method: 'chat' }); if (window.fbq) fbq('track', 'Lead'); } catch (e) {} }
     st.msgs.push({ r: 'b', t: t }); addMsg('b', t); save();
-  }).catch(function(){
+  }).catch(function(e){
     clearTimeout(to); dots.remove();
-    addMsg('b', 'Hit a snag on my end. Call or text ' + PHONE + ' and we will help you out.');
+    var c = e && e.message === 'empty' ? 'e' : (e && e.name === 'AbortError' ? 't' : 'n');
+    addMsg('b', 'Hit a snag on my end (' + c + '). Call or text ' + PHONE + ' and we will help you out.');
   }).then(function(){ st.busy = false; sendBtn.disabled = false; try { inp.focus(); } catch (e) {} });
 }
 function init(){ build(); if (st.msgs.length > 1 && sessionStorage.getItem('fwchat-open') === '1') toggle(true); }
