@@ -183,6 +183,7 @@ nav a:hover{color:var(--accent)}
  <fieldset><legend>You</legend>
   <div class="r2"><label>Name<input name="name" id="f_name" autocomplete="name" placeholder="First and last name" required></label>
   <label>Phone number<input name="phone" id="f_phone" type="tel" autocomplete="tel" placeholder="(727) 555-1234" required></label></div>
+  <label>Email <span class="hint">Optional</span><input name="email" id="f_email" type="email" autocomplete="email" placeholder="you@example.com"></label>
  </fieldset>
  <fieldset><legend>Your vehicle</legend>
   <label>VIN <span class="hint">On the driver door jamb, dash by the windshield, or your registration</span><input name="vin" maxlength="17" style="text-transform:uppercase"></label>
@@ -233,6 +234,7 @@ var MAXV=100*1024*1024, MAXI=10*1024*1024;
 var f=document.getElementById("tradeForm"), E=function(k){return f.elements[k]}, q=new URLSearchParams(location.search);
 E('name').value=q.get('name')||q.get('prefill_Name')||'';
 E('phone').value=q.get('phone')||q.get('prefill_Phone')||'';
+E('email').value=q.get('email')||q.get('prefill_Email')||'';
 function sync(){document.getElementById('payoffBox').classList.toggle('hide2',(E('title').value!=="It's financed"));
 document.getElementById('accBox').classList.toggle('hide2',E('accidents').value!=='Yes');}
 f.addEventListener('change',sync);sync();
