@@ -179,7 +179,7 @@ nav a:hover{color:var(--accent)}
 <div class="page-h"><div class="wrap"><h1>Trade-in form</h1><p>Tell us about your trade so we can look it up before you come in. We still need to see it and drive it to give you a real number.</p></div></div>
 
 <section class="pad" style="padding-top:36px"><div class="wrap tf">
-<form id="tf" novalidate>
+<form id="tradeForm" novalidate>
  <fieldset><legend>You</legend>
   <div class="r2"><label>Name<input name="name" id="f_name" autocomplete="name" required></label>
   <label>Phone<input name="phone" id="f_phone" type="tel" autocomplete="tel" required></label></div>
@@ -230,7 +230,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 var HOOK='https://hook.us2.make.com/jgdzwzhv8e75ugd8gaqmo4jpcj5wkjmx';
 var UP={cloud:'mmcyrtvm',preset:'fleetway_trade_in'}; // Cloudinary unsigned upload, filled in at go-live
 var MAXV=100*1024*1024, MAXI=10*1024*1024;
-var f=document.getElementById('tf'), E=function(k){return f.elements[k]}, q=new URLSearchParams(location.search);
+var f=document.getElementById("tradeForm"), E=function(k){return f.elements[k]}, q=new URLSearchParams(location.search);
 E('name').value=q.get('name')||q.get('prefill_Name')||'';
 E('phone').value=q.get('phone')||q.get('prefill_Phone')||'';
 function sync(){document.getElementById('payoffBox').classList.toggle('hide2',(E('title').value!=="It's financed"));
