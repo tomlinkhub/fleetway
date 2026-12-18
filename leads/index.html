@@ -98,12 +98,21 @@ button{font:inherit;cursor:pointer}
   </div>
 </div>
 
+<div id="pinView" hidden>
+  <div class="keybox">
+    <h2>ABT Leads</h2>
+    <p id="pinMsg">Enter your 4-digit PIN.</p>
+    <input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="PIN">
+    <button class="btn" id="pinSave">Unlock</button>
+  </div>
+</div>
+
 <div class="toast" id="toast" hidden></div>
 
 <script>
 (function(){
 var API = "https://hook.us2.make.com/i5z3jv7nnqheq4vcwskn21np15h18468";
-var KEY_STORE = "abt_leads_key";
+var KEY_STORE = "abt_leads_key", PIN_STORE = "abt_leads_pin";
 var $ = function(id){ return document.getElementById(id); };
 var leads = [], me = "", filter = "active", openId = null, lastLoad = 0, busy = false;
 
@@ -118,12 +127,16 @@ if (key) {
 
 /* ---------- api ---------- */
 function api(params){
-  params.k = key;
+  params.k = key; params.p = localStorage.getItem(PIN_STORE) || "";
   return fetch(API, {method:"POST", body:new URLSearchParams(params)})
     .then(function(r){ return r.text().then(function(t){
       var j; try { j = JSON.parse(t); } catch(e) { j = {ok:false, err:"Something went wrong. Try again."}; }
       if (!r.ok && j.ok !== false) j = {ok:false, err:"Something went wrong ("+r.status+")."};
-      if (r.status === 401) { localStorage.removeItem(KEY_STORE); }
+      if (r.status === 401) {
+        if (j.pin) { localStorage.removeItem(PIN_STORE); showPin("Wrong PIN. Try again."); }
+        else { localStorage.removeItem(KEY_STORE); showKey(j.err); }
+        j.locked = true;
+      }
       return j;
     }); })
     .catch(function(){ return {ok:false, err:"No connection. Try again."}; });
@@ -247,7 +260,7 @@ function load(quiet){
   api({a:"list"}).then(function(j){
     busy = false; $("refresh").textContent = "Refresh"; $("cRefresh").textContent = "Refresh";
     if (!j.ok) {
-      if (!key || /link/i.test(j.err || "")) { showKey(j.err); return; }
+      if (j.locked) return;
       toast(j.err || "Couldn't load leads."); if (!leads.length) $("list").innerHTML = '<div class="msg">' + esc(j.err) + '</div>';
       return;
     }
@@ -314,7 +327,7 @@ function doAction(a){
   var btn = $("bBtn"); btn.disabled = true;
   api({a:a, id:L.id}).then(function(j){
     btn.disabled = false;
-    if (!j.ok) { toast(j.err || "That didn't work. Try again."); return; }
+    if (!j.ok) { if (!j.locked) toast(j.err || "That didn't work. Try again."); return; }
     if (a === "take") { L.h = true; L.b = me; toast("You have this lead. The AI is off."); }
     else { L.h = false; toast("Back with the AI."); }
     renderConv();
@@ -326,7 +339,7 @@ function send(){
   $("send").disabled = true; $("send").textContent = "...";
   api({a:"send", id:L.id, t:t}).then(function(j){
     $("send").disabled = false; $("send").textContent = "Send";
-    if (!j.ok) { toast(j.err || "The text didn't go through."); return; }
+    if (!j.ok) { if (!j.locked) toast(j.err || "The text didn't go through."); return; }
     $("box").value = ""; autosize();
     L.msgs.push({d:new Date(), dir:"out", kind:"Text", by:me, hdr:true, body:t});
     L.last = L.msgs[L.msgs.length-1]; L.when = L.last.d; L.needs = false;
@@ -337,15 +350,29 @@ function send(){
 
 function autosize(){ var b = $("box"); b.style.height = "auto"; b.style.height = Math.min(b.scrollHeight, 140) + "px"; }
 
-/* ---------- key screen ---------- */
+/* ---------- key and PIN screens ---------- */
+function showPin(msg){
+  $("listView").hidden = true; $("convView").hidden = true; $("keyView").hidden = true; $("pinView").hidden = false;
+  $("pinMsg").textContent = msg || "Enter your 4-digit PIN."; $("pinIn").value = ""; setTimeout(function(){ $("pinIn").focus(); }, 50);
+}
+function unlock(){
+  var p = $("pinIn").value.replace(/\D/g, ""); if (p.length !== 4) { toast("The PIN is 4 numbers."); return; }
+  localStorage.setItem(PIN_STORE, p); $("pinView").hidden = true;
+  if (openId) $("convView").hidden = false; else $("listView").hidden = false;
+  load();
+}
+$("pinSave").onclick = unlock;
+$("pinIn").addEventListener("keydown", function(e){ if (e.key === "Enter") unlock(); });
+$("pinIn").addEventListener("input", function(){ if (this.value.replace(/\D/g, "").length === 4) unlock(); });
 function showKey(err){
-  $("listView").hidden = true; $("convView").hidden = true; $("keyView").hidden = false;
+  $("listView").hidden = true; $("convView").hidden = true; $("pinView").hidden = true; $("keyView").hidden = false;
   if (err) $("keyView").querySelector("p").textContent = err;
 }
 $("keySave").onclick = function(){
   var k = keyFrom($("keyIn").value.trim()); if (!k) { toast("That link doesn't look right."); return; }
   key = k; localStorage.setItem(KEY_STORE, k); history.replaceState(null, "", location.pathname + "#k=" + k);
-  $("keyView").hidden = true; $("listView").hidden = false; load();
+  $("keyView").hidden = true;
+  if (!localStorage.getItem(PIN_STORE)) showPin(); else { $("listView").hidden = false; load(); }
 };
 
 /* ---------- events ---------- */
@@ -362,9 +389,9 @@ $("thread").onclick = function(e){
   if (!e.target.classList.contains("more")) return;
   var b = e.target.closest(".b"); b.querySelector(".tx").textContent = b.getAttribute("data-full"); e.target.remove();
 };
-document.addEventListener("visibilitychange", function(){ if (!document.hidden && key && Date.now() - lastLoad > 30000) load(true); });
+document.addEventListener("visibilitychange", function(){ if (!document.hidden && key && localStorage.getItem(PIN_STORE) && Date.now() - lastLoad > 30000) load(true); });
 
-if (!key) showKey(); else load();
+if (!key) showKey(); else if (!localStorage.getItem(PIN_STORE)) showPin(); else load();
 })();
 </script>
 </body>
